@@ -479,6 +479,7 @@ a.fr:hover{background:var(--side)}
 .ckt .no{color:#B91C1C;font-weight:700}
 .cknote{margin:0;font-size:13px;color:var(--mu);word-break:break-all}
 .ck .btn{align-self:flex-start}
+.ckh{font-size:17px;margin:14px 0 0}
 .nbody p{margin:0}
 .nimg{display:block;max-width:100%;height:auto;margin-top:14px;border-radius:12px;border:1px solid var(--ln);background:#fff}
 .nimgerr{margin-top:10px!important;font-size:13px;color:#B91C1C}
@@ -587,9 +588,11 @@ const SITE = {
   // ── 재원생 입장 코드 (3개월 학기마다 바꿔요: 3~5월 / 6~8월 / 9~11월 / 12~2월) ──
   // 키는 학기 시작 연-월, 값은 코드의 암호(해시)예요. 코드 원문은 파일에 남지 않아요.
   // 새 코드 만들기: 사이트 주소 끝에 #code 를 붙여 열고, 코드를 입력하면 붙여 넣을 한 줄이 나와요.
+  // 다음 학기를 일찍 시작하려면: '학기 키': '시작할 날짜'
+  termEarly: { '2026-12': '2026-11-28' },   // 2027 겨울학기를 11월 28일부터
   access: {
     '2026-09': '6d3ea9f5db3f23912d7656ffde04555c22241cee44fb6678de40dfe5626f0f33',   // 2026년 9~11월
-    '2026-12': '2986b7bb6323901291dc4618c0ebaf5afa5c0e5c8f8c5c10453d6e1524f68f5e'    // 2026년 12월 ~ 2027년 2월
+    '2026-12': '3936445fe7eeb76ef855d9fd4b6c6feeed4a7b855ec13c9f8fc6d2d16dde2155'    // 2027 겨울학기 (2026년 12월 ~ 2027년 2월)
   },
   footer: '© 2026 38인의 수학생각 송인준. All rights reserved.\n' +
     '이 사이트의 강의 영상과 학습 자료는 「저작권법」으로 보호되는 저작물이며, 저작권은 송인준 선생님께 있습니다. 수강생 본인의 개인 복습 목적으로만 이용할 수 있습니다.\n' +
@@ -659,7 +662,7 @@ function headline(h) { return esc(h).split('*').map((s, i) => i % 2 ? '<em>' + s
 
 /* 진도 저장 (학생 기기에만) */
 const store = {
-  key: (cid, no) => 'review:' + cid + ':' + no,
+  key: (cid, no) => 'review:' + termKey() + ':' + cid + ':' + no,   // 학기마다 새로 시작
   get(cid, no) { try { return localStorage.getItem(this.key(cid, no)) === '1'; } catch (e) { return false; } },
   set(cid, no, v) { try { v ? localStorage.setItem(this.key(cid, no), '1') : localStorage.removeItem(this.key(cid, no)); } catch (e) {} }
 };
@@ -708,8 +711,12 @@ function sha256(str) {
   return H.map(x => (x >>> 0).toString(16).padStart(8, '0')).join('');
 }
 const codeHash = v => sha256('review38|' + String(v).trim().toUpperCase().replace(/\s+/g, ''));
-function termKey(d) { d = d || new Date(); let y = d.getFullYear(), mo = d.getMonth() + 1; const st = mo >= 12 ? 12 : mo >= 9 ? 9 : mo >= 6 ? 6 : mo >= 3 ? 3 : 12; if (mo < 3) y--; return y + '-' + String(st).padStart(2, '0'); }
-function termName(k) { const [y, m] = k.split('-').map(Number); return y + ' ' + ({ 3: '봄', 6: '여름', 9: '가을', 12: '겨울' })[m] + '학기'; }
+function termKey(d) { d = d || new Date(); let y = d.getFullYear(), mo = d.getMonth() + 1; const st = mo >= 12 ? 12 : mo >= 9 ? 9 : mo >= 6 ? 6 : mo >= 3 ? 3 : 12; if (mo < 3) y--; let k = y + '-' + String(st).padStart(2, '0');
+  // SITE.termEarly: 다음 학기를 정해진 날짜부터 앞당겨 시작해요
+  const ymd = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  Object.entries(SITE.termEarly || {}).forEach(([tk, from]) => { if (ymd >= from && tk > k) k = tk; });
+  return k; }
+function termName(k) { const [y, m] = k.split('-').map(Number); return (m === 12 ? y + 1 : y) + ' ' + ({ 3: '봄', 6: '여름', 9: '가을', 12: '겨울' })[m] + '학기'; }
 let memAccess = '';   // 저장소가 막힌 환경에서도 입장되도록
 function unlocked() {
   if (!SITE.access || !Object.keys(SITE.access).length) return true;
@@ -956,6 +963,18 @@ function viewLibrary() {
   root.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => { libCat = b.dataset.cat; viewLibrary(); }));
   root.querySelectorAll('[data-who]').forEach(b => b.addEventListener('click', () => { libWho = b.dataset.who; viewLibrary(); }));
 }
+function lecCheck() {
+  const D = dataStatus.raw; if (!D || !Array.isArray(D['강의영상'])) return '';
+  const ids = (D['반'] || []).map(r => String(r['반ID'] || '').trim().toLowerCase());
+  const rows = D['강의영상'].map((r, i) => {
+    const cid = String(r['반ID'] || '').trim().toLowerCase(), no = parseInt(r['차수'], 10), v = String(r['유튜브'] || r['영상'] || '').trim();
+    const why = !cid ? '반ID가 비어 있어요' : !ids.includes(cid) ? '반 탭에 없는 반ID예요 (' + cid + ')' : !no ? '차수가 숫자가 아니에요' : !v ? '유튜브 칸이 비어 있어요 (영상 준비 중으로 나와요)' : !ytId(v) ? '유튜브 주소로 읽히지 않아요: ' + v.slice(0, 60) : '';
+    return { i: i + 2, t: r['제목'] || '', why };
+  }).filter(x => x.why);
+  const ok = D['강의영상'].length - rows.length;
+  return '<h3 class="ckh">강의영상 점검</h3><p class="cknote">영상이 제대로 연결된 강의 ' + ok + '개' + (rows.length ? ' · 확인이 필요한 줄 ' + rows.length + '개' : '') + '</p>' +
+    (rows.length ? '<table class="ckt"><thead><tr><th>시트 줄</th><th>제목</th><th>문제</th></tr></thead><tbody>' + rows.slice(0, 60).map(x => '<tr><td>' + x.i + '번째 줄</td><td>' + esc(x.t) + '</td><td>' + esc(x.why) + '</td></tr>').join('') + '</tbody></table>' : '');
+}
 function viewCheck() {   // 선생님용 시트 연결 점검: 주소 끝에 #check
   document.title = '시트 연결 점검 · 인준T LMS';
   const need = { '반': '반ID · 반이름 · 요일 · 시간', '강의영상': '반ID · 차수 · 제목 · 날짜 · 유튜브 · 길이', '자료실': '분류 · 제목 · 대상 · 날짜 · 링크 · 설명', '공지': '구분 · 대상 · 표시 · 내용 · 상세', '오늘의 문장': '문장' };
@@ -966,6 +985,7 @@ function viewCheck() {   // 선생님용 시트 연결 점검: 주소 끝에 #ch
     Object.keys(need).map(k => { const n = dataStatus.tabs[k]; return '<tr><td><b>' + esc(k) + '</b></td><td>' + (n == null ? (ok ? '<span class="no">탭 없음</span>' : '–') : n + '줄') + '</td><td>' + esc(need[k]) + '</td></tr>'; }).join('') +
     '</tbody></table>' +
     (ok && Object.keys(dataStatus.tabs).filter(k => !need[k] && k !== '사용법').length ? '<p class="cknote">사이트가 쓰지 않는 탭: ' + esc(Object.keys(dataStatus.tabs).filter(k => !need[k] && k !== '사용법').join(', ')) + ' (이름이 틀렸다면 위 이름으로 고쳐 주세요)</p>' : '') +
+    lecCheck() +
     '<p class="cknote">시트 주소: ' + esc(SITE.dataUrl || '(비어 있음)') + '</p><button class="btn pri" id="ckre">다시 확인</button></div>';
   shell('check', body, pageHead('시트 연결 점검', '구글 시트를 제대로 읽어 오는지 확인하는 선생님용 화면이에요.'));
   $('#ckre').addEventListener('click', () => { try { localStorage.removeItem(DATA_KEY); } catch (e) {} location.reload(); });
@@ -1230,7 +1250,7 @@ function boot() {
   route();
   fetch(SITE.dataUrl, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }).then(t => {
     let D; try { D = JSON.parse(t); } catch (e) { throw new Error(/<html|<!doctype/i.test(t) ? '시트 대신 구글 로그인/오류 화면이 왔어요 (배포 액세스 권한 확인)' : '응답을 읽을 수 없어요'); }
-    dataStatus = { state: '연결됨', tabs: Object.fromEntries(Object.keys(D).map(k => [k, Array.isArray(D[k]) ? D[k].length : 0])), error: '', at: new Date().toLocaleString('ko-KR') };
+    dataStatus = { state: '연결됨', tabs: Object.fromEntries(Object.keys(D).map(k => [k, Array.isArray(D[k]) ? D[k].length : 0])), error: '', at: new Date().toLocaleString('ko-KR'), raw: D };
     if (location.hash === '#check') viewCheck();
     const txt = JSON.stringify(D);
     if (txt === cached) return;
