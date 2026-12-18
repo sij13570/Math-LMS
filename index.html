@@ -1243,23 +1243,49 @@ function applyData(D) {
   return true;
 }
 let dataReady = !SITE.dataUrl, dataStatus = { state: SITE.dataUrl ? '불러오는 중' : '시트 주소 없음', tabs: {}, error: '', at: '' };
+let dataCache = null, BASE_SNAP = '', lastFetch = 0, fetching = false;
+function resetBase() { const b = JSON.parse(BASE_SNAP); Object.assign(SITE, b.SITE); CLASSES.length = 0; b.CLASSES.forEach(c => CLASSES.push(c)); }
+/* 구글이 같은 주소의 응답을 잠시 저장해 두기 때문에, 주소 끝에 시각을 붙여 '늘 새로' 받아 와요 */
+function bustUrl(u) { return u + (u.indexOf('?') >= 0 ? '&' : '?') + 'v=' + Date.now(); }
+function refresh(force) {
+  if (!SITE.dataUrl || fetching) return;
+  if (!force && Date.now() - lastFetch < 15000) return;
+  fetching = true;
+  fetch(bustUrl(SITE.dataUrl), { cache: 'no-store' })
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+    .then(t => {
+      let D; try { D = JSON.parse(t); } catch (e) { throw new Error(/<html|<!doctype/i.test(t) ? '시트 대신 구글 로그인/오류 화면이 왔어요 (배포 액세스 권한 확인)' : '응답을 읽을 수 없어요'); }
+      dataStatus = { state: '연결됨', tabs: Object.fromEntries(Object.keys(D).map(k => [k, Array.isArray(D[k]) ? D[k].length : 0])), error: '', at: new Date().toLocaleString('ko-KR'), raw: D };
+      if (location.hash === '#check') viewCheck();
+      const txt = JSON.stringify(D);
+      const first = !dataReady;
+      if (txt === dataCache && !first) return;
+      resetBase(); applyData(D); dataReady = true; dataCache = txt;
+      try { localStorage.setItem(DATA_KEY, txt); } catch (e) {}
+      // 영상을 보는 중이면 화면을 다시 그리지 않아요 (재생이 끊기지 않도록). 다음 이동 때 반영돼요.
+      const playing = YTP && YTP.getPlayerState && YTP.getPlayerState() === 1;
+      if (!playing) route();
+    })
+    .catch(err => {
+      dataStatus = { state: '연결 실패', tabs: {}, error: String(err && err.message || err), at: new Date().toLocaleString('ko-KR') };
+      if (location.hash === '#check') viewCheck();
+      if (!dataReady) { dataReady = true; route(); }
+    })
+    .then(() => { fetching = false; lastFetch = Date.now(); });
+}
 function boot() {
   if (!SITE.dataUrl) { route(); return; }
-  let cached = null; try { cached = localStorage.getItem(DATA_KEY); } catch (e) {}
-  const BASE = JSON.stringify({ SITE, CLASSES });
-  const reset = () => { const b = JSON.parse(BASE); Object.assign(SITE, b.SITE); CLASSES.length = 0; b.CLASSES.forEach(c => CLASSES.push(c)); };
-  if (cached) { try { applyData(JSON.parse(cached)); dataReady = true; } catch (e) {} }
+  BASE_SNAP = JSON.stringify({ SITE, CLASSES });
+  try { dataCache = localStorage.getItem(DATA_KEY); } catch (e) {}
+  if (dataCache) { try { applyData(JSON.parse(dataCache)); dataReady = true; } catch (e) { dataCache = null; } }
   route();
-  fetch(SITE.dataUrl, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }).then(t => {
-    let D; try { D = JSON.parse(t); } catch (e) { throw new Error(/<html|<!doctype/i.test(t) ? '시트 대신 구글 로그인/오류 화면이 왔어요 (배포 액세스 권한 확인)' : '응답을 읽을 수 없어요'); }
-    dataStatus = { state: '연결됨', tabs: Object.fromEntries(Object.keys(D).map(k => [k, Array.isArray(D[k]) ? D[k].length : 0])), error: '', at: new Date().toLocaleString('ko-KR'), raw: D };
-    if (location.hash === '#check') viewCheck();
-    const txt = JSON.stringify(D);
-    if (txt === cached) return;
-    reset(); applyData(D); dataReady = true;
-    try { localStorage.setItem(DATA_KEY, txt); } catch (e) {}
-    if (!ytStarted || !cached) route();
-  }).catch(err => { dataStatus = { state: '연결 실패', tabs: {}, error: String(err && err.message || err), at: new Date().toLocaleString('ko-KR') }; if (location.hash === '#check') viewCheck(); if (!dataReady) { dataReady = true; route(); } });
+  refresh(true);
+  // 새로고침 없이도 최신 내용이 보이도록: 화면을 다시 볼 때 · 창을 누를 때 · 1분마다
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+  window.addEventListener('focus', () => refresh());
+  window.addEventListener('online', () => refresh(true));
+  window.addEventListener('pageshow', e => { if (e.persisted) refresh(true); });
+  setInterval(() => { if (!document.hidden) refresh(); }, 60000);
 }
 
 boot();
