@@ -728,8 +728,10 @@ function unlocked() {
 /* ---------- 화면 틀 ---------- */
 const root = $('#root');
 const MARK = '<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#111113"/><text x="31" y="40" text-anchor="middle" font-family="Gothic A1,Noto Sans KR,Apple SD Gothic Neo,sans-serif" font-weight="800" font-size="20" letter-spacing="-1" fill="#fff">인준T</text><circle cx="53" cy="37.5" r="3" fill="#E8382F"/></svg>';   // 사이트 로고 (인준T 워드마크)
-function codeOf(c) { const m = String(c.name).match(/[A-Z]\d/); return m ? m[0] : String(c.id).toUpperCase(); }
-function nameOf(c) { return String(c.name).replace(/^\s*\[[^\]]*\]\s*/, ''); }
+/* 반 코드(M1·T2 등): 1) 이름 속 [M1] 또는 (M1) 2) 그래도 없으면 반ID.
+   교재명에 들어간 P1 같은 글자를 코드로 잘못 읽지 않도록 괄호 안만 봐요. */
+function codeOf(c) { const m = String(c.name).match(/[\[(]\s*([A-Za-z]\d{1,2})\s*[\])]/); return m ? m[1].toUpperCase() : String(c.id).toUpperCase(); }
+function nameOf(c) { return String(c.name).replace(/^\s*\[[^\]]*\]\s*/, '').replace(/\s*[\[(]\s*[A-Za-z]\d{1,2}\s*[\])]\s*$/, '').trim(); }
 function nwrap(s) { return String(s).split(' ').map(w => '<span class="nw">' + esc(w) + '</span>').join(' '); }
 function plainQuote() { return String(todayQuote()).replace(/,\s*\*/, ', ').replace(/\*/g, ''); }
 function isNew(c) { return false; }   // '새 강의' 표시 끔
