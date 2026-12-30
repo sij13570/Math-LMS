@@ -541,6 +541,46 @@ a.fr:hover{background:var(--side)}
 .fmain small+small{color:var(--ink2);font-weight:700}
 #dtV:not(:empty){margin-top:12px}
 @media (max-width:480px){.gnav{justify-content:space-between;margin-right:0}.gnav a{padding:0 7px}.gnav a.on:after{left:5px;right:5px}}
+.ttabs{display:flex;gap:4px;border-bottom:1px solid var(--ln);overflow-x:auto}
+.ttabs button{flex:none;min-width:60px;padding:11px 16px;border:0;border-bottom:3px solid transparent;background:none;font-family:var(--f-title);font-weight:800;font-size:16px;color:var(--mu);cursor:pointer}
+.ttabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.dtw [hidden]{display:none!important}
+.flist [data-none]{padding:14px 2px;margin:0}
+
+/* DT 한 문제씩 풀기 */
+.dtbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:12px 16px;border:1px solid var(--ln);border-radius:14px;background:#fff}
+.dtbar>b{font-family:var(--f-title);font-weight:800;font-size:16px;white-space:nowrap}
+.dtime{font-size:22px!important;font-variant-numeric:tabular-nums;min-width:62px;text-align:right}
+.dtime.hot{color:var(--err)}
+.dqs{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.dqs button{min-width:38px;height:38px;padding:0 6px;border:1px solid var(--ln);border-radius:10px;background:#fff;font-weight:700;font-size:15px;color:var(--mu);cursor:pointer}
+.dqs button.on{background:var(--soft);color:var(--ink)}
+.dqs button[aria-current=true]{border:2px solid var(--ink);color:var(--ink)}
+.dqs button.bad{background:var(--err);border-color:var(--err);color:#fff}
+.mid{justify-content:center}
+.dqi canvas{display:block;width:100%;height:auto;margin:6px 0}
+.dqt{line-height:1.9;font-size:16.5px;word-break:keep-all;overflow-x:auto}
+.dqc{display:flex;flex-direction:column;gap:8px;margin:18px 0}
+.dqc button{display:flex;align-items:center;gap:12px;min-height:48px;padding:7px 16px;border:1px solid var(--ln);border-radius:12px;background:#fff;text-align:left;font-size:17px;color:var(--ink);cursor:pointer}
+.dqc button>span,.dqk li>span{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.dqc i,.dqk i{font-style:normal;font-size:19px;line-height:1}
+.dqc button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--soft);font-weight:700}
+.dqc b,.dqk b{font-size:13px;white-space:nowrap}
+.dqnav{justify-content:space-between}
+.dqk{list-style:none;margin:16px 0 0;padding:0}
+.dqk li{display:flex;align-items:center;gap:12px;padding:9px 14px;border-radius:10px;font-size:16px}
+.dqk li.ok{background:var(--soft);font-weight:700}
+.dqk li.no{color:var(--err)}
+.dtc h2 .ok,.dtc h2 .no{font-size:14px;margin-left:6px;color:var(--mu)}
+.dtc h2 .no{color:var(--err)}
+.dqsol{margin-top:16px;padding-top:14px;border-top:1px solid var(--ln)}
+.dqsol h3{margin:0 0 8px;font-family:var(--f-title);font-weight:800;font-size:16px}
+#dqL{display:flex;flex-direction:column;gap:18px}
+#dqL:empty{display:none}
+#dqL section{scroll-margin-top:12px}
+.dqe{margin-top:14px}.dqe summary{cursor:pointer;font-weight:700;font-size:14.5px}
+.dqe textarea.search{height:auto;padding:10px 12px;line-height:1.6}
+.hwk{margin-top:18px}.hwk h3{margin:0 0 8px;font-family:var(--f-title);font-weight:800;font-size:16px}
 </style>
 </head>
 <body>
@@ -1251,10 +1291,10 @@ function bindClass(c, lec) {
 }
 
 /* ---------- DT 응시·과제 제출 ----------
-   위쪽 메뉴의 과제·DT로 들어가요. 개인 코드를 넣으면 학생 화면, 선생님 코드를 넣으면 올리기 화면이 열려요. 답안지는 제출한 뒤, 해설지는 채점 결과를 넣은 뒤에만 서버가 보내 줘요.
+   위쪽 메뉴의 과제·DT로 들어가요. 개인 코드를 넣으면 학생 화면, 선생님 코드를 넣으면 올리기 화면이 열려요. 정답과 해설은 다 풀고 채점한 뒤에만 서버가 보내 줘요.
    앱스 스크립트가 막히지 않도록 커스텀 헤더 없이 보내요. */
 const DTK = 'review:dt', DTT = 'review:dtt';
-const DT = { code: '', name: '', list: null, hw: [], picks: {}, wrong: {}, tcode: '', busy: false, urls: [] };
+const DT = { code: '', name: '', list: null, hw: [], picks: {}, files: {}, rev: {}, run: null, show: null, chk: null, tcode: '', busy: false, urls: [] };
 try { DT.code = localStorage.getItem(DTK) || ''; DT.tcode = sessionStorage.getItem(DTT) || ''; } catch (e) {}   // 선생님 코드는 창을 닫으면 지워져요
 const isDt = () => /^#(dt|dtup|hw|hwup)(-|$)/.test(location.hash);
 const isHw = () => /^#hw/.test(location.hash);
@@ -1276,7 +1316,7 @@ async function dtRun(btn, wait, job) {
   catch (e) { DT.busy = false; if (e && e.code === 'code' && (DT.code || DT.tcode)) dtForget(); if (location.hash === at) dtSay(e && e.message && e.code ? e.message : '처리하지 못했어요. 다시 해 주세요.', true); if (!(e && e.code)) console.error(e); }
   finally { DT.busy = false; if (btn) btn.disabled = false; }
 }
-function dtForget() { DT.code = DT.tcode = ''; DT.list = DT.tinfo = null; try { localStorage.removeItem(DTK); sessionStorage.removeItem(DTT); } catch (e) {} }
+function dtForget() { DT.code = DT.tcode = ''; DT.list = DT.tinfo = DT.run = DT.show = DT.chk = null; DT.files = {}; DT.rev = {}; clearInterval(DT.timer); try { localStorage.removeItem(DTK); sessionStorage.removeItem(DTT); } catch (e) {} }
 function dtShell(title, sub, html) {
   DT.urls.forEach(u => URL.revokeObjectURL(u)); DT.urls = [];
   document.title = title + ' · 인준T LMS';
@@ -1294,9 +1334,10 @@ function viewDt() {
     $('#dtRe').addEventListener('click', load); $('#dtOut').addEventListener('click', () => { dtForget(); viewDt(); }); load(); return;
   }
   if (isHw()) { const h = DT.hw.find(x => '#hw-' + x.id === decodeURIComponent(location.hash)); h ? viewHwOne(h) : viewHwList(); return; }
-  const m = location.hash.match(/^#dt-([\w]+)(-grade)?$/), d = m && DT.list.find(x => x.id === m[1]);
+  const m = location.hash.match(/^#dt-(\w+)/), d = m && DT.list.find(x => x.id === m[1]);
   if (!d) { viewDtList(); return; }
-  if (d.step === 2) viewDtResult(d); else if (d.step === 1) (m[2] ? viewDtGrade : viewDtDone)(d); else viewDtTake(d);
+  if (DT.run && DT.run.id !== d.id && DT.run.again) DT.run = null;
+  if (DT.run && DT.run.id === d.id) viewDtRun(); else if (d.step === 2) viewDtResult(d); else viewDtTake(d);
 }
 function viewDtCode() {
   dtShell(isHw() ? '과제 제출' : 'DT 응시', '선생님께 받은 개인 코드를 넣어 주세요. 이 기기에서는 한 번만 넣으면 돼요.', '<form class="dtc dtform" id="dtF" autocomplete="off"><label for="dtC" style="margin-top:0">개인 코드</label><input class="search" id="dtC" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40">' +
@@ -1316,19 +1357,165 @@ function viewDtCode() {
 }
 function viewDtList() {
   const L = DT.list;
-  dtShell('DT 응시', DT.name + ' 학생의 DT예요.', (L.length ? '<div class="flist">' + L.map(d => '<a class="fr" href="#dt-' + esc(d.id) + (d.step === 1 ? '-grade' : '') + '"><span class="fcat">' + ['응시 전', '채점 필요', '완료'][d.step] + '</span><span class="fmain"><b>' + esc(d.title) + '</b><small>' + esc(fmtDate(d.date)) + ' · ' + d.n + '문항</small></span><span class="fgo">' + (d.step === 2 ? d.score + '점' : d.step ? '채점하기' : '응시하기') + '</span></a>').join('') + '</div>' : '<div class="emptymsg">지금 응시할 DT가 없어요.</div>') +
+  dtShell('DT 응시', DT.name + ' 학생의 DT예요.', (L.length ? '<div class="flist">' + L.map(d => '<a class="fr" href="#dt-' + esc(d.id) + '"><span class="fcat">' + ['응시 전', '응시 중', '완료'][d.step] + '</span><span class="fmain"><b>' + esc(d.title) + '</b><small>' + esc(fmtDate(d.date)) + ' · ' + d.n + '문항 · ' + d.min + '분</small></span><span class="fgo">' + (d.step === 2 ? d.score + '점' : d.step ? '이어서 풀기' : '시험지 풀기') + '</span></a>').join('') + '</div>' : '<div class="emptymsg">지금 응시할 DT가 없어요.</div>') +
     '<p class="dtmsg" id="dtMsg" role="status"></p><div class="dtrow"><button class="btn" id="dtRe">새로고침</button><button class="btn" id="dtOut">다른 코드 넣기</button></div>');
   $('#dtRe').addEventListener('click', () => { DT.list = null; viewDt(); });
   $('#dtOut').addEventListener('click', () => { dtForget(); viewDt(); });
 }
-/* 1) 시험지 받고 답안 올리기 */
+/* ---------- DT 풀기: 한 문제씩, 정해진 시간 안에 ----------
+   시간은 서버가 재요. 새로고침하거나 다른 기기로 들어와도 남은 시간이 이어지고, 정답과 해설은 채점한 뒤에만 와요. */
+const NUM = ['①', '②', '③', '④', '⑤'];
+const nCh = x => x.ch.length || 5;
+/* 1) 시작 화면 */
 function viewDtTake(d) {
-  dtShell(d.title, fmtDate(d.date) + ' · ' + d.n + '문항', '<section class="dtc"><h2>1. 시험지 풀기</h2><p>시험지를 받아 필기 앱(굿노트 등)에서 풀어 주세요.</p><button class="btn pri" id="dtP">시험지 받기</button><div id="dtV"></div></section>' +
-    dtUpHtml('2. 답안 올리고 제출하기', '다 풀었으면 필기한 PDF나 사진을 골라 주세요. 여러 장도 돼요.'));
-  $('#dtP').addEventListener('click', e => dtRun(e.currentTarget, '시험지를 받는 중이에요…', async () => { const r = await dtMe('paper', { id: d.id }); return () => { $('#dtP').remove(); dtFile($('#dtV'), r.file); }; }));
-  dtUp(d.id, 'upload', 'submit', r => { DT.list = r.list; });
+  if (DT.run && DT.run.id === d.id) { viewDtRun(); return; }
+  dtShell(d.title, fmtDate(d.date) + ' · ' + d.n + '문항 · ' + d.min + '분', '<section class="dtc dtdone"><h2>' + (d.step === 1 ? '풀던 시험이 있어요.' : '준비되면 시작하세요.') + '</h2><p>' + (d.step === 1 ? '시간은 계속 가고 있어요. 바로 이어서 풀어 주세요.' : '시작하면 ' + d.min + '분 타이머가 바로 움직이고 멈출 수 없어요.<br>시간이 끝나면 그때까지 고른 답으로 자동 제출돼요.') + '</p><button class="btn pri" id="dtP">' + (d.step === 1 ? '이어서 풀기' : '시험지 풀기') + '</button><p class="dtmsg" id="dtMsg" role="status"></p></section>');
+  loadKatex().catch(() => {}); loadPdfjs().catch(() => {});   // 시작 전에 미리 받아 둬요
+  $('#dtP').addEventListener('click', e => dtRun(e.currentTarget, '시험지를 준비하는 중이에요…', async () => {
+    let r;
+    try { r = await dtMe('start', { id: d.id }); }
+    catch (x) { if (x && x.code === 'done') { DT.list = (await dtMe('login')).list; return viewDt; } throw x; }
+    DT.files[d.id] = { paper: dtPages(r.file) };
+    let ans = r.ans; try { const b = JSON.parse(localStorage.getItem('review:dtans:' + d.id) || 'null'); if (b && b.length === ans.length) ans = b.map((x, i) => x || ans[i]); } catch (x) {}
+    DT.run = { id: d.id, title: d.title, qs: r.qs, ans, i: Math.max(0, ans.indexOf(0)), end: Date.now() + r.left };
+    dtTick(); d.step = 1; return viewDt;
+  }));
 }
-/* 파일 고르기 + 제출 (DT와 과제가 함께 써요) */
+/* 2) 한 문제씩 풀기. mode 'again'은 다시 풀기: 시간 제한도 기록도 없어요 */
+function viewDtRun() {
+  const R = DT.run;
+  dtShell(R.title, R.again ? '다시 풀기 · 처음 점수는 바뀌지 않아요.' : '', '<div class="dtbar"><b id="dqN"></b><div class="dqs" role="group" aria-label="문항 고르기">' + R.qs.map((x, i) => '<button type="button" data-g="' + i + '">' + x.no + '</button>').join('') + '</div>' + (R.again ? '' : '<b class="dtime" id="dqT" role="timer"></b>') + '</div><section class="dtc" id="dqB"></section><p class="dtmsg" id="dtMsg" role="status"></p>' + (R.again ? '<div class="dtrow"><button class="btn" id="dqX">다시 풀기 그만하기</button></div>' : ''));
+  root.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => { if (!DT.busy) { R.i = +b.dataset.g; draw(); } }));
+  if (R.again) $('#dqX').addEventListener('click', () => { DT.run = null; viewDt(); });
+  function marks() {
+    $('#dqN').textContent = (R.i + 1) + ' / ' + R.qs.length;
+    root.querySelectorAll('[data-g]').forEach((b, i) => { b.className = R.ans[i] ? 'on' : ''; b.setAttribute('aria-current', i === R.i); b.setAttribute('aria-label', R.qs[i].no + '번' + (R.ans[i] ? ' 답 고름' : ' 답 안 고름')); });
+    root.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.c === R.ans[R.i]));
+  }
+  function draw() {
+    const x = R.qs[R.i], last = R.i === R.qs.length - 1;
+    $('#dqB').innerHTML = '<h2>' + x.no + '번</h2>' + dqHtml(x) + '<div class="dqc" role="group" aria-label="선지">' + Array.from({ length: nCh(x) }, (_, k) => '<button type="button" data-c="' + (k + 1) + '"><i>' + NUM[k] + '</i><span>' + dtTex(x.ch[k] || '') + '</span></button>').join('') + '</div>' +
+      '<div class="dtrow dqnav"><button class="btn" id="dqPrev"' + (R.i ? '' : ' disabled') + '>이전 문제</button><button class="btn pri" id="dqNext">' + (last ? '제출하고 채점하기' : '다음 문제') + '</button></div><div class="dtask" id="dtAsk" hidden><p id="dqAskT"></p><div class="dtrow"><button class="btn pri" id="dtN">남은 문제 풀기</button><button class="btn" id="dtY">이대로 제출하기</button></div></div>';
+    dqDraw($('#dqB'), x, R.id); marks(); dtSay('');
+    root.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => {
+      if (DT.busy || DT.run !== R) return;
+      R.ans[R.i] = +b.dataset.c; marks(); $('#dtAsk').hidden = true; if (!R.again) dtKeep(R);
+    }));
+    $('#dqPrev').addEventListener('click', () => { if (!DT.busy) { R.i--; draw(); window.scrollTo(0, 0); } });
+    $('#dqNext').addEventListener('click', () => {
+      if (DT.busy) return;
+      if (!last) { R.i++; draw(); window.scrollTo(0, 0); return; }
+      const left = R.qs.filter((q, i) => !R.ans[i]).map(q => q.no);
+      if (!left.length) { dtFinish(R); return; }
+      $('#dqAskT').textContent = left.join(', ') + '번의 답을 아직 고르지 않았어요.'; $('#dtAsk').hidden = false; $('#dtN').focus();
+    });
+    $('#dtN').addEventListener('click', () => { R.i = R.ans.indexOf(0); draw(); window.scrollTo(0, 0); });
+    $('#dtY').addEventListener('click', () => dtFinish(R));
+  }
+  draw(); if (!R.again) dtClock();
+}
+/* 고른 답을 이 기기와 서버에 저장 (보내는 중이면 끝난 뒤 마지막 것만 한 번 더) */
+function dtKeep(R) {
+  try { localStorage.setItem('review:dtans:' + R.id, JSON.stringify(R.ans)); } catch (e) {}
+  if (R.sending) { R.again2 = true; return; }
+  R.sending = dtMe('mark', { id: R.id, ans: R.ans }).catch(() => {}).then(() => { R.sending = null; if (R.again2 && DT.run === R) { R.again2 = false; dtKeep(R); } });
+}
+function dtClock() {
+  const R = DT.run, el = $('#dqT'); if (!R || R.again || !el) return;
+  const s = Math.max(0, Math.ceil((R.end - Date.now()) / 1000)); el.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); el.classList.toggle('hot', s <= 60);
+}
+function dtTick() {
+  clearInterval(DT.timer);
+  DT.timer = setInterval(() => { const R = DT.run; if (!R || R.again) { clearInterval(DT.timer); return; } dtClock(); if (Date.now() >= R.end && !DT.busy && !(R.retry > Date.now())) dtFinish(R, true); }, 400);
+}
+async function dtFinish(R, timeUp) {
+  if (DT.busy) return;
+  if (R.again) { R.done = true; const d = DT.list.find(x => x.id === R.id); DT.run = null; DT.show = { id: R.id, ans: R.ans.slice(), all: false, again: true }; viewDtResult(d); return; }
+  DT.busy = true; dtSay(timeUp ? '시간이 끝났어요. 제출하는 중이에요…' : '채점하는 중이에요…'); root.querySelectorAll('#dqB button').forEach(b => { b.disabled = true; });
+  try {
+    const r = await dtMe('finish', { id: R.id, ans: R.ans }); DT.list = r.list; DT.run = null; clearInterval(DT.timer);
+    try { localStorage.removeItem('review:dtans:' + R.id); } catch (e) {}
+    DT.busy = false; DT.show = null; DT.timeUp = timeUp ? R.id : ''; if (location.hash === '#dt-' + R.id) viewDt();
+  } catch (e) {
+    DT.busy = false; R.retry = Date.now() + 5000; root.querySelectorAll('#dqB button').forEach(b => { b.disabled = false; }); const p = $('#dqPrev'); if (p) p.disabled = !R.i;
+    dtSay((e && e.code ? e.message : '제출하지 못했어요.') + (timeUp ? ' 5초 뒤에 다시 제출할게요.' : ''), true);
+  }
+}
+/* 3) 점수, 틀린 번호, 해설 */
+function viewDtResult(d) {
+  const G = DT.rev[d.id];
+  if (!G) {
+    dtShell(d.title, '', '<section class="dtc dtdone"><div class="dtscore">' + d.score + '<small>점</small></div></section><p class="dtmsg" id="dtMsg" role="status"></p><div class="dtrow"><button class="btn" id="dtRe">해설 다시 불러오기</button></div>');
+    const load = () => dtRun($('#dtRe'), '해설을 불러오는 중이에요…', async () => { const r = await dtMe('review', { id: d.id }); DT.rev[d.id] = r; return viewDt; });
+    $('#dtRe').addEventListener('click', load); load(); return;
+  }
+  if (!DT.show || DT.show.id !== d.id) DT.show = { id: d.id, ans: G.ans, all: false };
+  const S = DT.show, W = G.qs.filter((x, i) => S.ans[i] !== x.ans).map(x => x.no), n = G.qs.length;
+  dtShell(d.title, S.again ? '다시 푼 결과예요. 처음 점수 ' + d.score + '점은 바뀌지 않아요.' : DT.timeUp === d.id ? '시간이 끝나서 자동으로 제출했어요.' : '', '<section class="dtc dtdone"><div class="dtscore">' + (S.again ? Math.round((n - W.length) / n * 100) : d.score) + '<small>점</small></div><p style="margin-top:12px">' + n + '문항 중 ' + (n - W.length) + '문항을 맞혔어요.</p>' +
+    (W.length ? '<h2 style="margin-top:18px;font-size:18px">틀린 문제</h2><div class="dqs mid">' + W.map(no => '<button type="button" class="bad" data-j="' + no + '" aria-label="' + no + '번 해설로 가기">' + no + '</button>').join('') + '</div>' : '<p><b>모두 맞혔어요!</b></p>') +
+    '<div class="dtrow mid" style="margin-top:20px"><button class="btn pri" id="dqAgain">모든 문항 다시 풀기</button>' + (W.length < n ? '<button class="btn" id="dqAll">' + (S.all ? (W.length ? '틀린 문항만 보기' : '해설 접기') : '모든 문항 해설 보기') + '</button>' : '') + '</div></section>' +
+    '<div id="dqL"></div><div class="dtrow"><a class="btn" href="#dt">DT 목록으로</a></div>');
+  const L = G.qs.map((x, i) => ({ x, my: S.ans[i] })).filter(o => S.all || o.my !== o.x.ans);
+  $('#dqL').innerHTML = L.map(o => '<section class="dtc" id="dq' + o.x.no + '"><h2>' + o.x.no + '번 <span class="' + (o.my === o.x.ans ? 'ok">맞았어요' : 'no">' + (o.my ? '틀렸어요' : '답을 고르지 않았어요')) + '</span></h2>' + dqHtml(o.x) + dqKey(o.x, o.my) + dqSol(o.x) + '</section>').join('');
+  dqDrawAll(L.map(o => ['#dq' + o.x.no, o.x]), d.id, 'dtfile');
+  root.querySelectorAll('[data-j]').forEach(b => b.addEventListener('click', () => $('#dq' + b.dataset.j).scrollIntoView({ behavior: 'smooth', block: 'start' })));
+  $('#dqAgain').addEventListener('click', () => { DT.show = null; DT.timeUp = ''; DT.run = { id: d.id, title: d.title, qs: G.qs, ans: G.qs.map(() => 0), i: 0, again: true }; viewDtRun(); });
+  const all = $('#dqAll'); if (all) all.addEventListener('click', () => { S.all = !S.all; viewDtResult(d); if (S.all) { const f = $('#dqL section'); if (f) f.scrollIntoView(); } });
+}
+/* ---------- 문항 그리기 ---------- */
+const dqHtml = x => x.img ? '<div class="dqi" data-im="' + esc(x.img) + '"><p class="dtmsg">문제를 그리는 중이에요…</p></div>' : '<div class="dqt">' + dtTex(x.text) + '</div>';
+const dqKey = (x, my) => '<ul class="dqk">' + Array.from({ length: nCh(x) }, (_, k) => '<li class="' + (k + 1 === x.ans ? 'ok' : k + 1 === my ? 'no' : '') + '"><i>' + NUM[k] + '</i><span>' + dtTex(x.ch[k] || '') + '</span>' + (k + 1 === x.ans ? '<b>정답</b>' : k + 1 === my ? '<b>내가 고른 답</b>' : '') + '</li>').join('') + '</ul>';
+const dqSol = x => '<div class="dqsol"><h3>해설</h3>' + (x.sol ? '<div class="dqt">' + dtTex(x.sol) + '</div>' : '') + (x.simg ? '<div class="dqi" data-sm="' + esc(x.simg) + '"><p class="dtmsg">해설을 불러오는 중이에요…</p></div>' : '') + (x.sol || x.simg ? '' : '<p>등록된 해설이 없어요.</p>') + '</div>';
+/* 파일은 DT마다 한 번만 받아요 */
+function dtGet(id, kind, act) {
+  const F = DT.files[id] = DT.files[id] || {};
+  if (!F[kind]) { F[kind] = (act === 'tfile' ? dtCall(act, { tcode: DT.tcode, id, kind }) : dtMe(act, { id, kind })).then(r => dtPages(r.file)); F[kind].catch(() => { delete F[kind]; }); }
+  return F[kind];
+}
+async function dqDraw(box, x, id, act) {
+  for (const [a, kind] of [['im', 'paper'], ['sm', 'solution']]) for (const el of box.querySelectorAll('[data-' + a + ']')) {
+    try { await dtCrop(el, await dtGet(id, kind, act || 'dtfile'), el.dataset[a]); }
+    catch (e) { console.error(e); el.innerHTML = (kind === 'paper' && x.text ? '<div class="dqt">' + dtTex(x.text) + '</div>' : '') + '<button type="button" class="btn">그림 다시 불러오기</button>'; el.querySelector('button').addEventListener('click', () => dqDraw(box, x, id, act)); }
+  }
+}
+async function dqDrawAll(L, id, act) { for (const [sel, x] of L) { const el = $(sel); if (el) await dqDraw(el, x, id, act); } }
+/* PDF 쪽이나 사진을 꺼내는 도구. crop: '쪽:x,y,너비,높이' (쪽 크기를 1로 본 비율), 여러 조각은 ; 로 이어요 */
+async function dtPages(f) {
+  const bin = atob(f.data), bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  if (/^image\//.test(f.mime)) { const u = URL.createObjectURL(new Blob([bytes], { type: f.mime })), im = await new Promise((ok, no) => { const x = new Image(); x.onload = () => ok(x); x.onerror = no; x.src = u; }); return { image: im }; }
+  const lib = await loadPdfjs(); return { pdf: await lib.getDocument({ data: bytes, isEvalSupported: false, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise };
+}
+async function dtCrop(el, F, spec) {
+  const out = [];
+  for (const s of spec.split(';').map(x => x.trim()).filter(Boolean)) {
+    const m = s.match(/^(\d+):([\d.]+),([\d.]+),([\d.]+),([\d.]+)$/); if (!m) throw new Error('crop ' + s);
+    const [x, y, w, h] = m.slice(2).map(Number), c = document.createElement('canvas'), show = Math.min(el.clientWidth || 700, w * 1300), dpr = Math.max(2, window.devicePixelRatio || 1), g = c.getContext('2d');
+    if (F.image) { const W = F.image.naturalWidth, H = F.image.naturalHeight; c.width = w * W; c.height = h * H; g.drawImage(F.image, -x * W, -y * H); }
+    else {
+      const pg = await F.pdf.getPage(+m[1]), v1 = pg.getViewport({ scale: 1 }), k = Math.min(show * dpr, 2400) / (w * v1.width);
+      const vp = pg.getViewport({ scale: k, offsetX: -x * v1.width * k, offsetY: -y * v1.height * k });
+      c.width = Math.round(w * v1.width * k); c.height = Math.round(h * v1.height * k); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); await pg.render({ canvasContext: g, viewport: vp }).promise;
+    }
+    c.style.maxWidth = Math.round(w * 1300) + 'px'; out.push(c);
+  }
+  el.innerHTML = ''; out.forEach(c => { c.setAttribute('role', 'img'); c.setAttribute('aria-label', '그림'); el.appendChild(c); });
+}
+/* 수식: $...$ 안쪽만 KaTeX로 */
+const KTX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
+function loadKatex() {
+  if (window.katex) return Promise.resolve();
+  if (!DT.ktx) DT.ktx = new Promise((ok, no) => {
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = KTX + 'katex.min.css'; document.head.appendChild(l);
+    const s = document.createElement('script'); s.src = KTX + 'katex.min.js'; s.onload = () => { root.querySelectorAll('[data-tx]').forEach(e => { e.outerHTML = dtTex(e.dataset.tx); }); ok(); }; s.onerror = e => { DT.ktx = null; no(e); }; document.head.appendChild(s);
+  });
+  return DT.ktx;
+}
+function dtTex(t) {
+  t = String(t || ''); const has = /\$/.test(t);
+  if (has && !window.katex) { loadKatex().catch(() => {}); return '<span data-tx="' + esc(t) + '">' + esc(t.replace(/\$/g, '')) + '</span>'; }
+  return t.split('$').map((p, i) => i % 2 ? window.katex.renderToString(p, { throwOnError: false, displayMode: false }) : esc(p).replace(/\n/g, '<br>')).join('');
+}
+/* 파일 고르기 + 제출 (과제) */
 function dtUpHtml(title, desc) {
   return '<section class="dtc"><h2>' + title + '</h2><p>' + desc + '</p><ul class="dtfiles" id="dtL"></ul>' +
     '<div class="dtrow"><label class="btn dtpick">파일 고르기<input type="file" id="dtI" accept="image/*,application/pdf" multiple aria-label="제출할 파일 고르기"></label><button class="btn pri" id="dtS">제출하기</button></div>' +
@@ -1384,35 +1571,6 @@ async function dtRead(f) {
   const data = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = () => no({ code: 'read', message: f.name + ' 파일을 읽지 못했어요. 다시 골라 주세요.' }); r.readAsDataURL(blob); });
   return { mime: blob.type || 'application/pdf', data };
 }
-/* 2) 제출 완료 */
-function viewDtDone(d) {
-  dtShell(d.title, '', '<section class="dtc dtdone"><h2>제출이 완료되었어요.</h2><p>답안지를 확인 후 채점 후 채점 결과를 입력하세요.</p><a class="btn pri" href="#dt-' + esc(d.id) + '-grade">답안지 확인하고 채점하기</a></section>');
-}
-/* 3) 답안지 보고 틀린 번호 넣기 */
-function viewDtGrade(d) {
-  const W = DT.wrong[d.id] = DT.wrong[d.id] || [];
-  dtShell(d.title, '답안지를 보고 채점한 뒤 틀린 번호를 눌러 주세요.', '<section class="dtc"><h2>답안지</h2><button class="btn" id="dtP">답안지 다시 불러오기</button><div id="dtV"></div></section>' +
-    '<section class="dtc"><h2>틀린 번호</h2><p>틀린 문제의 번호를 모두 눌러 주세요. 다 맞았으면 누르지 않고 입력하면 돼요.</p><div class="dtgrid" role="group" aria-label="틀린 번호">' +
-    Array.from({ length: d.n }, (_, i) => '<button class="dtq" data-q="' + (i + 1) + '" aria-pressed="' + W.includes(i + 1) + '">' + (i + 1) + '</button>').join('') + '</div>' +
-    '<button class="btn pri" id="dtS">채점 결과 입력하기</button><div class="dtask" id="dtAsk" hidden><p id="dtSum"></p><div class="dtrow"><button class="btn pri" id="dtY">네, 맞아요</button><button class="btn" id="dtN">고칠게요</button></div></div><p class="dtmsg" id="dtMsg" role="status"></p></section>');
-  const load = () => dtRun($('#dtP'), '답안지를 불러오는 중이에요…', async () => { const r = await dtMe('answer', { id: d.id }); return () => { $('#dtP').remove(); dtFile($('#dtV'), r.file); }; });
-  $('#dtP').addEventListener('click', load); load();
-  root.querySelectorAll('.dtq').forEach(b => b.addEventListener('click', () => { const n = +b.dataset.q, i = W.indexOf(n); i < 0 ? W.push(n) : W.splice(i, 1); b.setAttribute('aria-pressed', i < 0); $('#dtAsk').hidden = true; }));
-  $('#dtS').addEventListener('click', () => {
-    W.sort((a, b) => a - b);
-    $('#dtSum').textContent = (W.length ? '틀린 번호는 ' + W.join(', ') + '번, ' + W.length + '개예요.' : '틀린 문제가 없어요.') + ' 입력한 뒤에는 바꿀 수 없어요. 맞나요?';
-    $('#dtAsk').hidden = false; $('#dtY').focus();
-  });
-  $('#dtN').addEventListener('click', () => { $('#dtAsk').hidden = true; });
-  $('#dtY').addEventListener('click', e => dtRun(e.currentTarget, '입력하는 중이에요…', async () => { const r = await dtMe('grade', { id: d.id, wrong: W }); DT.list = r.list; delete DT.wrong[d.id]; return viewDt; }));
-}
-/* 4) 점수와 해설지 */
-function viewDtResult(d) {
-  dtShell(d.title, '', '<section class="dtc dtdone"><div class="dtscore">' + d.score + '<small>점</small></div><p style="margin-top:12px">' + d.n + '문항 중 ' + (d.n - d.wrong.length) + '문항을 맞혔어요.<br>' + (d.wrong.length ? '틀린 번호: ' + d.wrong.join(', ') + '번' : '틀린 문제가 없어요!') + '</p><a class="btn" href="#dt">DT 목록으로</a></section>' +
-    '<section class="dtc"><h2>해설지</h2><button class="btn" id="dtP">해설지 다시 불러오기</button><div id="dtV"></div><p class="dtmsg" id="dtMsg" role="status"></p></section>');
-  const load = () => dtRun($('#dtP'), '해설지를 불러오는 중이에요…', async () => { const r = await dtMe('solution', { id: d.id }); return () => { $('#dtP').remove(); dtFile($('#dtV'), r.file); }; });
-  $('#dtP').addEventListener('click', load); load();
-}
 /* ---------- 과제 ---------- */
 const hwTitle = h => fmtDate(h.date) + ' 과제';
 const hwItems = h => '<ul class="hwi">' + h.items.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>';
@@ -1429,11 +1587,23 @@ function viewHwOne(h) {
   }
   const many = h.items.length > 1;
   dtShell(hwTitle(h), '숙제 제출이 완료되었어요.', '<section class="dtc"><h2>과제 목록</h2>' + hwItems(h) + '</section><section class="dtc"><h2>답안지</h2>' +
-    (h.keys ? '<div class="dtrow">' + Array.from({ length: h.keys }, (_, i) => '<button class="btn pri" data-k="' + i + '">답안지 보기' + (h.keys > 1 ? ' ' + (i + 1) : '') + '</button>').join('') + '</div><div id="dtV"></div>' : '<p>선생님이 답안지를 올리면 여기에서 볼 수 있어요.</p><button class="btn" id="dtRe">새로고침</button>') + '<p class="dtmsg" id="dtMsg" role="status"></p></section>' +
+    (h.keys ? '<button class="btn pri" data-k>답안지 보기</button><div id="dtV"></div>' : '<p>선생님이 답안지를 올리면 여기에서 볼 수 있어요.</p><button class="btn" id="dtRe">새로고침</button>') + '<p class="dtmsg" id="dtMsg" role="status"></p></section>' +
     '<section class="dtc"><h2>질문할 문제</h2><p>질문하고 싶은 문제의 페이지와 번호를 적어 주세요. 선생님께 바로 전달돼요.</p><ul class="dtfiles" id="hwA">' + h.asks.map(a => '<li><span>' + esc(a.page) + '쪽 ' + esc(a.num) + '번' + (a.item ? ' <small>' + esc(a.item) + '</small>' : '') + '</span><small>전달됨</small></li>').join('') + '</ul>' +
     '<form class="dtform" id="hwF" autocomplete="off">' + (many ? '<label for="hwT">어떤 과제인가요?</label><select class="search" id="hwT"><option value="">골라 주세요</option>' + h.items.map(t => '<option>' + esc(t) + '</option>').join('') + '</select>' : '') +
     '<div class="hwq"><div><label for="hwP">페이지</label><input class="search" id="hwP" inputmode="numeric" maxlength="20" placeholder="예: 52"></div><div><label for="hwN">문제 번호</label><input class="search" id="hwN" maxlength="40" placeholder="예: 3, 7"></div></div><div class="dtrow" style="margin-top:14px"><button class="btn pri" id="hwS">질문 보내기</button></div><p class="dtmsg" id="hwM" role="status"></p></form></section>');
-  root.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => dtRun(b, '답안지를 불러오는 중이에요…', async () => { const r = await dtMe('hwanswer', { id: h.id, no: +b.dataset.k }); return () => dtFile($('#dtV'), r.file); })));
+  root.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => dtRun(b, '답안지를 불러오는 중이에요…', async () => {
+    /* 올린 답안지를 순서대로 모두 이어서 보여 줘요. 화면을 연 뒤에 선생님이 더 올린 것도 함께 나와요 */
+    const box = $('#dtV'); box.innerHTML = ''; let bad = 0;
+    for (let no = 0; no < 30; no++) {
+      let r; try { r = await dtMe('hwanswer', { id: h.id, no }); }
+      catch (x) { if (!x || x.code !== 'nofile') throw x; if (no >= h.keys) break; bad++; continue; }
+      if (!document.body.contains(box)) return;
+      const el = document.createElement('div'); el.className = 'hwk'; el.innerHTML = '<h3></h3><div></div>'; el.firstChild.textContent = '답안지 ' + (no + 1); box.appendChild(el);
+      await dtFile(el.lastChild, r.file); dtSay('다음 답안지가 있는지 확인하는 중이에요…');
+    }
+    b.textContent = '답안지 다시 불러오기';
+    if (bad) throw { code: 'nofile', message: '열지 못한 답안지가 ' + bad + '개 있어요. 선생님께 알려 주세요.' };
+  })));
   const re = $('#dtRe'); if (re) re.addEventListener('click', () => { DT.list = null; viewDt(); });
   $('#hwF').addEventListener('submit', async e => {
     e.preventDefault(); const say = (t, bad) => { const m = $('#hwM'); if (m) { m.textContent = t; m.className = 'dtmsg' + (bad ? ' err' : ''); } };
@@ -1476,8 +1646,30 @@ async function dtFile(box, f) {
 /* 선생님용: 같은 메뉴에서 선생님 코드를 넣으면 열려요 */
 const dtTFoot = '<div class="dtrow"><button class="btn" id="dtRe">새로고침</button><button class="btn" id="dtOut">선생님 화면 나가기</button></div>';
 function dtTBind() {
-  $('#dtRe').addEventListener('click', () => { if (!DT.busy) { DT.tinfo = null; viewDt(); } });
+  $('#dtRe').addEventListener('click', () => { if (!DT.busy) { DT.tinfo = DT.chk = null; viewDt(); } });
   $('#dtOut').addEventListener('click', () => { if (!DT.busy) { dtForget(); viewDt(); } });
+}
+/* 반 탭: 과제·학생에 적힌 반을 모아요 (t2와 T2, 긴 반 이름 속 (T2)는 같은 반). 다시 그리지 않고 가리기만 해서 적던 내용과 고른 파일이 남아요 */
+const tCls = v => { const s = String(v || '').trim(), m = s.match(/[\[(]\s*([A-Za-z]\d{1,2})\s*[\])]/); return (m ? m[1] : s).toUpperCase() || '반 미정'; };   // '예비중3) 실력B(T2)'도 T2
+function tTabs() {
+  const T = DT.tinfo, L = [...new Set(T.hw.concat(T.students).map(x => tCls(x.cls)))].sort((a, b) => (a === '반 미정') - (b === '반 미정') || a.localeCompare(b, 'ko'));
+  if (!L.includes(DT.tcls)) DT.tcls = L[0] || '';
+  return L.length ? '<div class="ttabs" role="group" aria-label="반">' + L.map(c => '<button type="button" data-tc="' + esc(c) + '">' + esc(c) + '</button>').join('') + '</div>' : '';
+}
+function tTabBind(after) {
+  const show = () => {
+    root.querySelectorAll('[data-tc]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tc === DT.tcls));
+    root.querySelectorAll('[data-cl]').forEach(e => { e.hidden = !e.dataset.cl.split('|').includes(DT.tcls); });
+    root.querySelectorAll('[data-none]').forEach(e => { e.hidden = !!e.parentNode.querySelector('[data-cl]:not([hidden])'); });
+    if (after) after();
+  };
+  root.querySelectorAll('[data-tc]').forEach(b => b.addEventListener('click', () => { DT.tcls = b.dataset.tc; show(); }));
+  show();
+}
+/* 그 DT를 보는 반들. '전체'이거나 학생을 찾지 못하면 모든 탭에 보여요 */
+function tDtCls(d) {
+  const to = String(d.to).split(/[,\n]/).map(x => x.trim()), T = DT.tinfo, S = T.students.filter(s => to.includes(s.name) || to.includes(s.code));
+  return [...new Set((to.includes('전체') || !S.length ? T.hw.concat(T.students) : S).map(x => tCls(x.cls)))].join('|');
 }
 function viewDtTeacher() {
   if (!DT.tinfo) {
@@ -1486,28 +1678,64 @@ function viewDtTeacher() {
     return;
   }
   if (isHw()) { viewHwTeacher(); return; }
-  const T = DT.tinfo, now = new Date(), ymd = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0'), F = [['paper', '시험지'], ['answer', '답안지 (제출하면 열려요)'], ['solution', '해설지 (채점 결과를 넣으면 열려요)']];
-  dtShell('DT 올리기', '올리면 고른 학생에게 바로 보여요.', '<form class="dtc dtform" id="dtF" autocomplete="off"><label for="tT" style="margin-top:0">제목</label><input class="search" id="tT" maxlength="60" placeholder="예: M1 DT-4회차"><label for="tD">날짜</label><input class="search" id="tD" type="date" value="' + ymd + '"><label for="tN">문항 수</label><input class="search" id="tN" type="number" inputmode="numeric" min="1" max="100">' +
-    '<label>응시할 학생</label><div class="dtstu">' + (T.students.length ? T.students.map((s, i) => '<button type="button" class="btn" data-s="' + i + '" aria-pressed="false">' + esc(s.name) + (s.cls ? ' · ' + esc(s.cls) : '') + '</button>').join('') : '<span class="dtmsg">LMS 시트의 ‘학생’ 탭에 이름을 먼저 적어 주세요.</span>') + '</div>' +
+  const cm = location.hash.match(/^#dt-(\w+)/), cd = cm && DT.tinfo.dts.find(x => x.id === cm[1]);
+  if (cd && /^(확인 필요|공개)$/.test(cd.state)) { viewDtCheck(cd); return; }
+  const T = DT.tinfo, now = new Date(), ymd = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0'), F = [['paper', '시험지'], ['answer', '답안지 (선지와 정답을 만들 때 써요)'], ['solution', '해설지 (다 푼 학생에게 문항별로 보여요)']];
+  dtShell('DT 올리기', '올리면 Claude가 문항을 만들고, 선생님이 확인한 뒤 학생에게 열려요.', tTabs() + '<form class="dtc dtform" id="dtF" autocomplete="off"><label for="tT" style="margin-top:0">제목</label><input class="search" id="tT" maxlength="60" placeholder="예: M1 DT-4회차"><label for="tD">날짜</label><input class="search" id="tD" type="date" value="' + ymd + '"><label for="tN">문항 수</label><input class="search" id="tN" type="number" inputmode="numeric" min="1" max="100"><label for="tM">제한 시간 (분)</label><input class="search" id="tM" type="number" inputmode="numeric" min="1" max="180" value="15">' +
+    '<label>응시할 학생</label><div class="dtstu">' + T.students.map((s, i) => '<button type="button" class="btn" data-s="' + i + '" data-cl="' + esc(tCls(s.cls)) + '" aria-pressed="false">' + esc(s.name) + '</button>').join('') + '<span class="dtmsg" data-none>이 반에 등록된 학생이 없어요. LMS 시트의 ‘학생’ 탭에 이름과 반을 적어 주세요.</span>' + '</div>' +
     F.map(f => '<label for="f_' + f[0] + '">' + f[1] + '</label><input type="file" id="f_' + f[0] + '" accept="application/pdf,image/*">').join('') +
     '<div class="dtrow" style="margin-top:18px"><button class="btn pri" id="dtGo">DT 올리기</button></div><p class="dtmsg" id="dtMsg" role="status"></p></form>' +
-    '<section class="dtc"><h2>올린 DT</h2>' + (T.dts.length ? '<div class="flist">' + T.dts.map(d => '<div class="fr"><span class="fcat">' + (d.open ? '공개' : '숨김') + '</span><span class="fmain"><b>' + esc(d.title) + '</b><small>' + esc([fmtDate(d.date), d.n + '문항', d.to].join(' · ')) + '</small></span><span class="fgo">제출 ' + d.sent + ' · 채점 ' + d.graded + '</span></div>').join('') + '</div>' : '<p>아직 올린 DT가 없어요.</p>') + '</section>' + dtTFoot); dtTBind();
+    '<section class="dtc"><h2>올린 DT</h2>' + '<div class="flist">' + T.dts.map(d => '<div class="fr" data-cl="' + esc(tDtCls(d)) + '"><span class="fcat">' + (d.open ? tState(d) : '숨김') + '</span><span class="fmain"><b>' + esc(d.title) + '</b><small>' + esc([fmtDate(d.date), d.n + '문항', d.min + '분', d.to].join(' · ')) + '</small><small>' + (d.state === '공개' ? '제출 ' + d.graded + '명' : d.state === '확인 필요' ? '선지와 정답을 확인하면 학생에게 열려요.' : /^오류/.test(d.state) ? esc(d.state) : '업무일지를 열어 두면 문항 만들기가 시작돼요.') + '</small></span><span class="fgo">' + (/^(확인 필요|공개)$/.test(d.state) ? '<a class="btn' + (d.state === '공개' ? '' : ' pri') + '" href="#dt-' + esc(d.id) + '">' + (d.state === '공개' ? '문항 보기' : '확인하기') + '</a>' : /^오류/.test(d.state) ? '<button type="button" class="btn" data-redo="' + esc(d.id) + '">다시 만들기</button>' : '') + '</span></div>').join('') + '<p data-none>이 반에 올린 DT가 없어요.</p></div>' + '</section>' + dtTFoot); dtTBind();
+  if (DT.note) { dtSay(DT.note); DT.note = ''; $('#dtMsg').scrollIntoView({ block: 'center' }); }
+  root.querySelectorAll('[data-redo]').forEach(b => b.addEventListener('click', () => dtRun(b, '다시 요청하는 중이에요…', async () => { DT.tinfo = await dtCall('tredo', { tcode: DT.tcode, id: b.dataset.redo }); return () => { viewDt(); dtSay('다시 요청했어요. 업무일지를 열어 두면 문항 만들기가 시작돼요.'); }; })));
+  tTabBind(() => root.querySelectorAll('[data-s][hidden]').forEach(b => b.setAttribute('aria-pressed', 'false')));   // 다른 반 학생은 고른 표시를 풀어요
   root.querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true')));
   $('#dtF').addEventListener('submit', e => {
     e.preventDefault();
-    const title = $('#tT').value.trim(), n = +$('#tN').value, pick = [...root.querySelectorAll('[data-s][aria-pressed=true]')].map(b => T.students[+b.dataset.s]), fs = F.map(f => $('#f_' + f[0]).files[0]);
-    const miss = !title ? '제목을 적어 주세요.' : !(n >= 1 && n <= 100 && n % 1 === 0) ? '문항 수를 1에서 100 사이로 적어 주세요.' : !pick.length ? '응시할 학생을 골라 주세요.' : fs.some(f => !f) ? '시험지, 답안지, 해설지를 모두 골라 주세요.' : fs.some(f => f.size > 30 * 1048576) ? '30MB가 넘는 파일은 올릴 수 없어요.' : '';
+    const title = $('#tT').value.trim(), n = +$('#tN').value, min = +$('#tM').value, pick = [...root.querySelectorAll('[data-s][aria-pressed=true]')].map(b => T.students[+b.dataset.s]), fs = F.map(f => $('#f_' + f[0]).files[0]);
+    const miss = !title ? '제목을 적어 주세요.' : !(n >= 1 && n <= 100 && n % 1 === 0) ? '문항 수를 1에서 100 사이로 적어 주세요.' : !(min >= 1 && min <= 180 && min % 1 === 0) ? '제한 시간을 1분에서 180분 사이로 적어 주세요.' : !pick.length ? '응시할 학생을 골라 주세요.' : fs.some(f => !f) ? '시험지, 답안지, 해설지를 모두 골라 주세요.' : fs.some(f => f.size > 30 * 1048576) ? '30MB가 넘는 파일은 올릴 수 없어요.' : '';
     if (miss) { dtSay(miss, true); return; }
     dtRun($('#dtGo'), '올리는 중이에요…', async () => {
-      const q = { tcode: DT.tcode, title, n, date: $('#tD').value, to: pick.map(s => T.students.filter(x => x.name === s.name).length > 1 ? s.code : s.name) };
+      const q = { tcode: DT.tcode, title, n, min, date: $('#tD').value, to: pick.map(s => T.students.filter(x => x.name === s.name).length > 1 ? s.code : s.name) };
       for (let i = 0; i < 3; i++) { dtSay('올리는 중이에요 (' + (i + 1) + '/3). 화면을 닫지 마세요.'); q[F[i][0]] = (await dtCall('tupload', Object.assign({ tcode: DT.tcode, name: title + '_' + ['시험지', '답안지', '해설지'][i] }, await dtRead(fs[i])))).url; }
-      DT.tinfo = await dtCall('tcreate', q); return () => { viewDt(); dtSay('올렸어요. 고른 학생에게 바로 보여요.'); };
+      DT.tinfo = await dtCall('tcreate', q); return () => { viewDt(); dtSay('올렸어요. 업무일지를 열어 두면 Claude가 문항을 만들기 시작해요. 다 되면 업무일지 알림으로 알려 드려요.'); };
     });
   });
 }
+/* 선생님: Claude가 만든 문항 확인하기 */
+const tState = d => d.state === '공개' ? '공개' : d.state === '확인 필요' ? '확인 필요' : /^오류/.test(d.state) ? '오류' : '만드는 중';
+function viewDtCheck(d) {
+  const C = DT.chk;
+  if (!C || C.id !== d.id) {
+    dtShell(d.title, '문항 확인', '<p class="dtmsg" id="dtMsg" role="status"></p><div class="dtrow"><button class="btn" id="dtRe">다시 불러오기</button><a class="btn" href="#dt">DT 목록으로</a></div>');
+    const load = () => dtRun($('#dtRe'), '문항을 불러오는 중이에요…', async () => { const r = await dtCall('tq', { tcode: DT.tcode, id: d.id }); DT.chk = { id: d.id, state: r.state, n: r.n, qs: r.qs }; return viewDt; });
+    $('#dtRe').addEventListener('click', load); load(); return;
+  }
+  const open = C.state === '공개';
+  dtShell(d.title, open ? '학생에게 공개한 문항이에요. 정답을 고치면 이미 채점한 점수도 다시 계산돼요.' : 'Claude가 만든 선지와 정답이에요. 확인한 뒤 공개해 주세요.',
+    (C.n !== C.qs.length ? '<p class="dtmsg err">올릴 때 적은 문항 수는 ' + C.n + '개인데 만든 문항은 ' + C.qs.length + '개예요. 공개하면 ' + C.qs.length + '문항으로 바뀌어요.</p>' : '') + '<p class="dtmsg">정답이 다르면 맞는 선지를 누르세요. 선지와 해설 글은 ‘고치기’에서 바꿀 수 있어요.</p>' +
+    C.qs.map((x, i) => '<section class="dtc" id="ck' + x.no + '"><h2>' + x.no + '번</h2>' + dqHtml(x) + '<div data-ck="' + i + '"></div>' + dqSol(x) + '<details class="dqe"><summary>고치기</summary><div class="dtform">' + (x.ch.length ? x.ch.map((c, k) => '<label for="e' + i + '_' + k + '">선지 ' + NUM[k] + '</label><input class="search" id="e' + i + '_' + k + '" data-ec="' + i + ',' + k + '" value="' + esc(c) + '">').join('') : '') + '<label for="s' + i + '">해설 글</label><textarea class="search" id="s' + i + '" data-es="' + i + '" rows="5">' + esc(x.sol) + '</textarea><p class="dtmsg">수식은 $ 사이에 적어요. 예: $6\\sqrt{3}$</p></div></details></section>').join('') +
+    '<section class="dtc"><div class="dtrow"><button class="btn pri" id="ckS">' + (open ? '고친 내용 저장하기' : '확인했어요. 학생에게 공개하기') + '</button><a class="btn" href="#dt">DT 목록으로</a></div><p class="dtmsg" id="dtMsg" role="status"></p></section>');
+  const keys = i => {
+    const x = C.qs[i], b = root.querySelector('[data-ck="' + i + '"]');
+    b.innerHTML = '<div class="dqc" role="group" aria-label="' + x.no + '번 정답">' + Array.from({ length: nCh(x) }, (_, k) => '<button type="button" data-c="' + (k + 1) + '" aria-pressed="' + (k + 1 === x.ans) + '"><i>' + NUM[k] + '</i><span>' + dtTex(x.ch[k] || '') + '</span>' + (k + 1 === x.ans ? '<b>정답</b>' : '') + '</button>').join('') + '</div>';
+    b.querySelectorAll('[data-c]').forEach(c => c.addEventListener('click', () => { if (!DT.busy) { x.ans = +c.dataset.c; keys(i); } }));
+  };
+  C.qs.forEach((x, i) => keys(i));
+  root.querySelectorAll('[data-ec]').forEach(e => e.addEventListener('input', () => { const [i, k] = e.dataset.ec.split(',').map(Number); C.qs[i].ch[k] = e.value; keys(i); }));
+  root.querySelectorAll('[data-es]').forEach(e => e.addEventListener('input', () => { C.qs[+e.dataset.es].sol = e.value; }));
+  root.querySelectorAll('[data-es]').forEach(e => e.addEventListener('change', () => { const t = e.closest('section').querySelector('.dqsol .dqt'); if (t) t.innerHTML = dtTex(e.value); }));
+  $('#ckS').addEventListener('click', e => dtRun(e.currentTarget, '저장하는 중이에요…', async () => {
+    if (C.qs.some(x => x.ch.some(c => !c.trim()))) throw { code: 'bad', message: '비어 있는 선지가 있어요.' };
+    DT.tinfo = await dtCall('tqsave', { tcode: DT.tcode, id: d.id, qs: C.qs.map(x => ({ no: x.no, ch: x.ch, ans: x.ans, sol: x.sol })) }); DT.chk = null;
+    return () => { location.hash = '#dt'; DT.note = open ? '고친 내용을 저장했어요.' : '‘' + d.title + '’를 학생에게 공개했어요.'; };
+  }));
+  dqDrawAll(C.qs.map(x => ['#ck' + x.no, x]), d.id, 'tfile');
+}
 function viewHwTeacher() {
   const T = DT.tinfo;
-  dtShell('과제 정답지 올리기', '숙제를 제출한 학생에게만 열려요.', '<section class="dtc"><h2>과제 목록</h2><p>업무일지에 적은 과제예요. 정답지는 여러 개 올릴 수 있어요.</p><p class="dtmsg" id="hwM" role="status"></p>' + (T.hw.length ? '<div class="flist">' + T.hw.map((h, i) => '<div class="fr"><span class="fcat">' + esc(h.cls) + '</span><span class="fmain"><b>' + esc(hwTitle(h)) + '</b><small>' + esc(h.items.join(' · ')) + '</small><small>정답지 ' + h.keys + '개 · 제출 ' + h.sent + '명</small></span><label class="btn dtpick">정답지 올리기<input type="file" data-hk="' + i + '" accept="application/pdf,image/*" multiple aria-label="' + esc(h.cls + ' ' + hwTitle(h)) + ' 정답지 올리기"></label></div>').join('') + '</div>' : '<p>업무일지에서 과제를 아직 받지 못했어요. 업무일지를 1분쯤 열어 둔 뒤 새로고침을 눌러 주세요.</p>') + '</section>' + dtTFoot); dtTBind();
+  dtShell('과제 정답지 올리기', '숙제를 제출한 학생에게만 열려요.', tTabs() + '<section class="dtc"><h2>과제 목록</h2><p>업무일지에 적은 과제예요. 정답지는 여러 개 올릴 수 있어요.</p><p class="dtmsg" id="hwM" role="status"></p>' + (T.hw.length ? '<div class="flist">' + T.hw.map((h, i) => '<div class="fr" data-cl="' + esc(tCls(h.cls)) + '"><span class="fcat">정답지 ' + (h.keys ? h.keys + '개' : '없음') + '</span><span class="fmain"><b>' + esc(hwTitle(h)) + '</b><small>' + esc(h.items.join(' · ')) + '</small><small>제출 ' + h.sent + '명</small></span><label class="btn dtpick">정답지 올리기<input type="file" data-hk="' + i + '" accept="application/pdf,image/*" multiple aria-label="' + esc(h.cls + ' ' + hwTitle(h)) + ' 정답지 올리기"></label></div>').join('') + '<p data-none>이 반에는 최근 과제가 없어요.</p></div>' : '<p>업무일지에서 과제를 아직 받지 못했어요. 업무일지를 1분쯤 열어 둔 뒤 새로고침을 눌러 주세요.</p>') + '</section>' + dtTFoot); dtTBind();
+  tTabBind();
   root.querySelectorAll('[data-hk]').forEach(b => b.addEventListener('change', async () => {
     const h = T.hw[+b.dataset.hk], fs = [...b.files], say = (t, bad) => { const m = $('#hwM'); if (m) { m.textContent = t; m.className = 'dtmsg' + (bad ? ' err' : ''); } };
     b.value = ''; if (!fs.length || DT.busy) return; if (fs.some(f => f.size > 30 * 1048576)) { say('30MB가 넘는 파일은 올릴 수 없어요.', true); return; }
