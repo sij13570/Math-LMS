@@ -581,6 +581,63 @@ a.fr:hover{background:var(--side)}
 .dqe{margin-top:14px}.dqe summary{cursor:pointer;font-weight:700;font-size:14.5px}
 .dqe textarea.search{height:auto;padding:10px 12px;line-height:1.6}
 .hwk{margin-top:18px}.hwk h3{margin:0 0 8px;font-family:var(--f-title);font-weight:800;font-size:16px}
+
+/* ===== 발전안 ===== */
+.ccard2 .ck{display:flex;flex-direction:row;justify-content:space-between;align-items:center;max-width:none;gap:8px}
+.ck small{font-family:var(--f-body);font-size:12.5px;font-weight:500;color:var(--mu)}
+.cbar{display:block;height:5px;border-radius:3px;background:var(--ln);overflow:hidden}.cbar i{display:block;height:100%;background:#E8382F;border-radius:3px}
+.cst{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;font-size:13px;color:var(--mu)}.cst b{color:var(--ink)}
+.ccard2 .cgo{margin-top:12px;padding-top:10px}
+.rl a{display:flex;align-items:center;gap:14px;padding:12px 4px;border-bottom:1px solid var(--ln)}
+.rl a>b{flex:none;width:44px;height:36px;border-radius:9px;background:var(--black);color:#fff;display:grid;place-items:center;font-family:var(--f-title);font-size:13.5px}
+.rl span{flex:1;font-size:15px;font-weight:500}.rl small{font-size:13px;color:var(--mu)}
+.hw3{margin-top:40px;border:1px solid var(--ln);border-radius:12px;padding:0 18px}.hw3 summary{cursor:pointer;padding:14px 0;font-weight:700;font-size:15px}.hw3 .how2{border-top:1px solid var(--ln);margin-bottom:8px}.hw3 li:last-child{border:0}
+.phead .phw{padding-top:24px;padding-bottom:22px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}.phead h1{font-size:28px;margin:0}.phead p{margin:0}
+.dtw.wd{max-width:none}.ndoc{max-width:820px;margin:0 auto}
+.cw{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:28px;align-items:start}
+.cw .player{margin-top:0}.cw .h2{margin-top:0}
+.cs{border:1px solid var(--ln);border-radius:14px;padding:16px 14px 0;position:sticky;top:84px}
+.cs #lectureList{max-height:min(470px,calc(100vh - 240px));overflow-y:auto;margin:0 -14px;padding:0 14px}
+.cs .search{width:100%;max-width:none}
+.cs .lec{grid-template-columns:34px minmax(0,1fr) auto;gap:10px;padding:11px 8px}.cs .lec:first-of-type{border-top:0}
+.lmon{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;font-size:13px;font-weight:700;padding:10px 8px 8px;border-bottom:1px solid var(--ln);z-index:1}.lmon span{color:var(--mu);font-weight:500}
+.lec .n{text-align:center}.lec .tk{font-size:13px;color:var(--mu);white-space:nowrap}
+.lec.dn .n{color:#fff;background:var(--black);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;margin:auto;font-size:12px}
+.lec.dn .tt{color:var(--mu)}
+.cs .lec.cur{background:#FEF1F0;border-radius:10px;border-top-color:transparent}.lec.cur .tk{color:#C9251D;font-weight:700}
+.tod{display:grid;gap:12px;margin-bottom:30px}
+.todo{display:flex;align-items:center;gap:18px;background:var(--black);color:#fff;border-radius:16px;padding:20px 24px}
+.todo span{flex:1;min-width:0}.todo b{display:block;font-family:var(--f-title);font-size:20px}.todo small{font-size:14px;color:#B4B4BC}
+.todo u{text-decoration:none;flex:none;background:#E8382F;font-weight:700;border-radius:10px;padding:12px 20px}
+.dg .fr{grid-template-columns:minmax(0,1fr) 160px 64px}.dg .cbar i{background:var(--ink)}.dg .fgo{text-align:right;font-family:var(--f-title);font-weight:800;font-size:19px}.dg .fgo small{font-size:13px}
+.hg .fr{grid-template-columns:minmax(0,1fr) auto}
+.lp{display:flex;align-items:center;gap:12px;padding:16px 8px;border-bottom:1px solid var(--ln)}.lp .fmain{flex:1}.lp .btn{height:42px}
+.nbig{display:grid;grid-template-columns:190px minmax(0,1fr) auto;gap:24px;align-items:center;padding:18px 8px;border-bottom:1px solid var(--ln)}
+.nbig .im{height:128px;border-radius:10px;border:1px solid var(--ln);background:var(--soft) center 0/cover}.nbig b{display:block;font-size:18px}.nbig small{color:var(--mu);font-size:14px}
+@media (max-width:860px){
+.phead .phw{padding:16px 16px 15px}.phead h1{font-size:22px}.phead p{font-size:13.5px}
+.ck small{display:none}
+.todo{padding:16px;gap:12px}.todo b{font-size:17px}.todo small{font-size:13px}.todo u{padding:10px 14px;font-size:14px}
+.dg .fr{grid-template-columns:minmax(0,1fr) auto}.dg .cbar{display:none}.dg .fgo,.hg .fgo{grid-row:auto;grid-column:2}
+.lp{flex-wrap:wrap}.lp .fmain{flex:1 0 100%}.lp .btn{flex:1}
+.nbig{grid-template-columns:96px minmax(0,1fr);gap:14px}.nbig .im{height:96px}.nbig .chev{display:none}.nbig b{font-size:16px}
+}
+@media (max-width:1100px){.cw{grid-template-columns:minmax(0,1fr) 300px;gap:20px}}
+@media (max-width:979px),(orientation:portrait){.cw{grid-template-columns:minmax(0,1fr);gap:24px}.cs{position:static;border:0;padding:0}.cs #lectureList{max-height:none;margin:0;padding:0}.lmon{position:static}}
+@media (max-width:860px){.cw .player{margin-top:0}}
+.btn.off{color:var(--mu);background:var(--soft);border-color:var(--soft);cursor:default}
+.hero{background:#fff;border-bottom:1px solid var(--ln)}.hero .hw{max-width:1180px;margin:0 auto;padding:52px 32px 40px}
+.hero h1{font-family:var(--f-title);font-weight:800;font-size:clamp(40px,7.2vw,84px);line-height:1.1;letter-spacing:-.045em;margin:0;word-break:keep-all}.hero h1 em{font-style:normal;color:#E8382F}
+.ht{margin:0 0 12px;font-size:14px;font-weight:700;color:var(--mu)}.hd{margin:0;font-size:15.5px;color:var(--mu);word-break:keep-all}
+.hb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px;align-items:end;margin-top:30px}
+.hg1{display:flex;align-items:center;gap:18px;border-top:3px solid var(--ink);padding:16px 0 0}.hg1>b{font:800 34px/1 var(--f-title)}.hg1 span{flex:1;min-width:0;font-weight:700;font-size:18px;line-height:1.4;word-break:keep-all}.hg1 small{display:block;font-size:13px;font-weight:500;color:var(--mu)}.hg1 q{display:none;quotes:none}.hg1 em{font-style:normal;font-size:14px;color:var(--mu);white-space:nowrap}
+.hg1 i{flex:none;width:50px;height:50px;border-radius:50%;background:#E8382F;color:#fff;display:grid;place-items:center;transition:background .15s}.hg1 i svg{display:block}.hg1:hover i{background:var(--black)}
+@media (max-width:860px){.hero .hw{padding:30px 16px 24px}.hero h1{font-size:clamp(32px,12vw,84px)}.ht{font-size:13px;margin-bottom:8px}.hd{font-size:14.5px}.hd br{display:none}.hb{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:16px}.hg1{gap:12px}.hg1 em{display:none}.hg1 q{display:inline}.hg1>b{font-size:28px}}
+.nvid{margin-top:20px;text-align:center}.nvid:first-child{margin-top:0}
+.nvf{display:block;margin:0 auto;border:0;border-radius:14px;background:#111113}iframe.nvf{width:100%;aspect-ratio:16/9}
+video.nvf{max-width:100%;max-height:min(78vh,720px);min-height:320px;aspect-ratio:auto 9/16}iframe.nvf.tall{width:min(100%,400px);aspect-ratio:9/16}
+.nvo{display:inline-block;margin-top:10px;padding:6px 10px;font-size:13.5px;color:var(--mu)}.nvo:hover{color:var(--ink);text-decoration:underline}
+.nbig .im{display:grid;place-items:center}.vp{width:44px;height:44px;border-radius:50%;background:#E8382F;color:#fff;display:grid;place-items:center}.vp svg{display:block}
 </style>
 </head>
 <body>
@@ -739,6 +796,13 @@ function fmtDateLong(ds) { if (!ds) return ''; const d = new Date(ds + 'T00:00')
 function todayQuote() { const Q = SITE.quotes || []; if (!Q.length) return SITE.headline || ''; const d = new Date(), n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); return Q[n % Q.length]; }
 function headline(h) { return esc(h).split('*').map((s, i) => i % 2 ? '<em>' + s + '</em>' : s).join('').replace(/,/, ',<br>'); }
 
+/* 어디까지 봤는지 (학생 기기에만) */
+const spot = {
+  key: (cid, no) => 'review:pos:' + termKey() + ':' + cid + ':' + no,
+  get(cid, no) { try { const p = JSON.parse(localStorage.getItem(this.key(cid, no)) || 'null'); return p && p.t > 10 && p.d > 0 && p.t < p.d - 15 ? p : null; } catch (e) { return null; } },
+  set(cid, no, t, d) { try { localStorage.setItem(this.key(cid, no), JSON.stringify({ t: Math.floor(t), d: Math.floor(d) })); localStorage.setItem('review:lastlec', cid + '-' + no); } catch (e) {} },
+  del(cid, no) { try { localStorage.removeItem(this.key(cid, no)); } catch (e) {} }
+};
 /* 진도 저장 (학생 기기에만) */
 const store = {
   key: (cid, no) => 'review:' + termKey() + ':' + cid + ':' + no,   // 학기마다 새로 시작
@@ -817,15 +881,6 @@ function isNew(c) { return false; }   // '새 강의' 표시 끔
 
 function todayClass(c) { return String(c.days).includes(WD[new Date().getDay()]); }
 function lastSeen() { try { return localStorage.getItem('review:last') || ''; } catch (e) { return ''; } }
-function sideItem(c, activeId, last) {
-  const s = stats(c), on = c.id === activeId, pct = s.R.length ? Math.round(s.done.length / s.R.length * 100) : 0;
-  const tags = (isNew(c) ? '<span class="tag new">새 강의</span>' : '') + (!activeId && c.id === last ? '<span class="tag">최근 본 반</span>' : '');
-  return '<a class="citem' + (on ? ' on' : '') + '" href="#' + encodeURIComponent(c.id) + '"' + (on ? ' aria-current="page"' : '') + '>' +
-    '<span class="code">' + esc(codeOf(c)) + '</span>' +
-    '<span class="ctext"><b>' + esc(nameOf(c)) + '</b>' +
-    (tags ? '<span class="tags">' + tags + '</span>' : '') + '</span>' +
-    (isNew(c) ? '<span class="cnew" aria-label="새 강의"></span>' : '') + '</a>';
-}
 function shell(activeId, mainHtml, top) {
   destroyPlayer();
   const last = lastSeen();
@@ -921,43 +976,6 @@ function route() {
 window.addEventListener('hashchange', route);
 
 /* ---------- 첫 화면 ---------- */
-function noticeBoard() {
-  const how = SITE.howto || [];
-  return '<section aria-labelledby="bh"><h2 class="bh" id="bh">공지사항</h2><div class="board"><div class="bgrid">' +
-    (SITE.upload ? '<div class="bcol"><h3>업로드 일정</h3><p class="up">' + esc(SITE.upload) + '</p></div>' : '') +
-    (how.length ? '<div class="bcol"><h3>활용 방법</h3><ol class="how">' + how.map(t => '<li>' + esc(t) + '</li>').join('') + '</ol></div>' : '') +
-    '</div></div></section>';
-}
-function timetable() {
-  const days = ['월', '화', '수', '목', '금', '토'], today = WD[new Date().getDay()];
-  const slots = [...new Set(CLASSES.map(c => c.time).filter(Boolean))].sort();
-  if (!slots.length) return '';
-  const cell = (d, t) => CLASSES.filter(c => c.time === t && String(c.days).includes(d)).map(c => '<a class="tcls" href="#' + c.id + '"><b>' + esc(codeOf(c)) + '</b></a>').join('');
-  return '<section aria-labelledby="tt"><h2 class="bh" id="tt">수업 시간표</h2><div class="ttab"><table><thead><tr><th></th>' +
-    days.map(d => '<th class="' + (d === today ? 'on' : '') + '">' + d + (d === today ? '<small>오늘</small>' : '') + '</th>').join('') + '</tr></thead><tbody>' +
-    slots.map(t => '<tr><th>' + esc(t) + '</th>' + days.map(d => '<td class="' + (d === today ? 'on' : '') + '">' + cell(d, t) + '</td>').join('') + '</tr>').join('') +
-    '</tbody></table></div></section>';
-}
-const thumb = id => 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
-function vcard(c, l, big) {
-  const id = ytId(l.video), d = store.get(c.id, l.no);
-  return '<a class="vc' + (big ? ' big' : '') + '" href="#' + c.id + '-' + l.no + '">' +
-    '<span class="vth"><img src="' + thumb(id) + '" alt="" loading="lazy" onerror="this.remove()"><span class="vplay" aria-hidden="true">' + IC.play + '</span>' +
-    (l.duration ? '<span class="vdur">' + esc(l.duration) + '</span>' : '') + (d ? '<span class="vdone">복습 완료</span>' : '') + '</span>' +
-    '<span class="vtx"><span class="vcls">' + esc(codeOf(c)) + '<i>' + esc(nameOf(c)) + '</i></span><b>' + esc(l.title) + '</b><small>' + esc(fmtDate(l.date)) + '</small></span></a>';
-}
-function continueCard() {
-  const c = CLASSES.find(x => x.id === lastSeen()); if (!c) return '';
-  const s = stats(c), l = s.R.slice().reverse().find(x => !store.get(c.id, x.no)); if (!l) return '';
-  return '<section aria-labelledby="ct"><h2 class="bh" id="ct">이어서 보기</h2>' + vcard(c, l, true) + '</section>';
-}
-function recentGrid() {
-  const all = [];
-  CLASSES.forEach(c => sorted(c).filter(ready).forEach(l => all.push({ c, l })));
-  all.sort((a, b) => String(b.l.date || '').localeCompare(String(a.l.date || '')) || b.l.no - a.l.no);
-  if (!all.length) return '';
-  return '<section aria-labelledby="rt"><h2 class="bh" id="rt">최근 올라온 강의</h2><div class="vgrid">' + all.slice(0, 6).map(x => vcard(x.c, x.l)).join('') + '</div></section>';
-}
 function bannerTitle(t) { return esc(t).replace(/,\s*/, ',<br>').replace(/\*([^*]+)\*/g, '<em>$1</em>'); }
 function noticeItems() {
   // 필독(구분 '필독')이 맨 위, 그다음 업로드·안내, 그다음 일반 공지
@@ -966,29 +984,37 @@ function noticeItems() {
     if (d && /^(https?:\/\/\S+\s*[,\n]?\s*)+$/.test(d) && d.split(/[\s,]+/).filter(Boolean).every(u => /googleusercontent\.com|drive\.google\.com|\.(png|jpe?g|gif|webp)(\?|$)/i.test(u)))
       return Object.assign({}, n, { detail: '', image: [n.image, d].filter(Boolean).join('\n') });
     return n; };
-  return [].concat((SITE.pinned || []).map(n => ({ text: n.text, date: n.date, detail: n.detail, image: n.image, pin: true })).concat(basic, (SITE.board || []).map(n => ({ text: n.text, date: n.date, detail: n.detail, image: n.image })))).map(fix);
+  return [].concat((SITE.pinned || []).map(n => ({ text: n.text, date: n.date, detail: n.detail, image: n.image, video: n.video, pin: true })).concat(basic, (SITE.board || []).map(n => ({ text: n.text, date: n.date, detail: n.detail, image: n.image, video: n.video })))).map(fix);
 }
 function classCards(limitText) {
   return '<div class="ccards">' + CLASSES.map(c => { const s2 = stats(c);
-    return '<a class="ccard2" href="#' + encodeURIComponent(c.id) + '"><span class="ck">' + esc(codeOf(c)) + (isNew(c) ? '<i class="tag new">새 강의</i>' : '') + '</span>' +
-      '<span class="cn">' + nwrap(nameOf(c)) + '</span><span class="cd2">' + esc(c.days) + ' ' + esc(c.time) + ' · ' + s2.R.length + '강' + (s2.R.length ? ' · 내 복습 ' + s2.done.length + '/' + s2.R.length : '') + '</span>' +
+    return '<a class="ccard2" href="#' + encodeURIComponent(c.id) + '"><span class="ck">' + esc(codeOf(c)) + '<small>' + esc(c.days) + ' ' + esc(c.time) + '</small></span>' +
+      '<span class="cn">' + nwrap(nameOf(c)) + '</span><span class="cd2">' + (s2.R.length ? '최근 강의 ' + esc(fmtDate(s2.R[s2.R.length - 1].date)) : '아직 강의가 없어요') + '</span>' +
+      '<span class="cst">내 복습 <b>' + s2.done.length + ' / ' + s2.R.length + '강</b></span><span class="cbar"><i style="width:' + (s2.R.length ? s2.done.length / s2.R.length * 100 : 0) + '%"></i></span>' +
       '<span class="cgo">강의실 입장</span></a>'; }).join('') + '</div>';
 }
+// '2026 12 29 T2 강의영상'처럼 날짜뿐인 제목은 '12월 29일 (화) 수업'으로 보여 줘요
+function lt(l) { const m = String(l.title).match(/^\d{4} \d{2} \d{2} [A-Za-z]\d 강의영상\s*(\(\d+\))?$/); if (!m || !l.date) return l.title; return fmtDateLong(l.date) + (fmtDate(l.date).match(/\(.\)/) ? ' ' + fmtDate(l.date).match(/\(.\)/)[0] : '') + ' 수업' + (m[1] ? ' ' + m[1] : ''); }
 function viewHome() {
   document.title = '인준T LMS';
   const B = SITE.banner || {};
   const lecCount = CLASSES.reduce((n, c) => n + stats(c).R.length, 0);
-  const top = '<section class="ban"><div class="banw"><div class="bl">' +
-    '<span class="btag">' + esc(termName(termKey())) + (B.tag ? ' · ' + esc(B.tag) : '') + '</span>' +
-    '<h1>' + bannerTitle(B.title || '') + '</h1>' +
-    (B.desc ? '<p class="bdesc">' + esc(B.desc).replace(/\n/g, '<br>') + '</p>' : '') +
-    '<div class="bst"><div><b>' + CLASSES.length + '</b><span>운영 반</span></div><div><b>' + lecCount + '</b><span>올라온 강의</span></div><div><b>매일</b><span>당일 업로드</span></div></div></div>' +
-    '<div class="bq">“' + esc(String(todayQuote()).replace(/\*/g, '')) + '”<small>오늘의 한마디 · 인준T가 ' + esc(myName()) + josa(myName(), '이에게', '에게') + '</small></div></div></section>';
+  const all = []; CLASSES.forEach(c => stats(c).R.forEach(l => all.push({ c, l })));
+  all.sort((x, y) => String(y.l.date || '').localeCompare(String(x.l.date || '')) || y.l.no - x.l.no);
+  const lc = CLASSES.find(x => x.id === lastSeen()), ll = lc && stats(lc).R.slice().reverse().find(x => !store.get(lc.id, x.no));
+  let key = ''; try { key = localStorage.getItem('review:lastlec') || ''; } catch (e) {}
+  const pk = all.find(x => x.c.id + '-' + x.l.no === key && !store.get(x.c.id, x.l.no) && spot.get(x.c.id, x.l.no));   // 보다 멈춘 강의가 먼저
+  const g = pk || (ll ? { c: lc, l: ll } : all[0]), gp = pk && spot.get(pk.c.id, pk.l.no);
+  const gs = g && g.l.no + '차' + (gp ? ' · ' + fmtT(gp.t) + '까지 봤어요' : g.l.duration ? ' · ' + esc(g.l.duration) : '');
+  const top = '<section class="hero"><div class="hw"><p class="ht">' + esc(termName(termKey())) + (B.tag ? ' · ' + esc(B.tag) : '') + '</p><h1>' + bannerTitle(B.title || '') + '</h1><div class="hb">' +
+    '<p class="hd">' + esc(B.desc || '').replace(/\n/g, ' <br>') + '</p>' +
+    (g ? '<a class="hg1" href="#' + encodeURIComponent(g.c.id) + '-' + g.l.no + '"><b>' + esc(codeOf(g.c)) + '</b><span><small>' + (pk || ll ? '이어서 보기' : '가장 최근 강의') + '<q> · ' + gs + '</q></small>' + esc(lt(g.l)) + '</span><em>' + gs + '</em><i>' + IC.play + '</i></a>' : '') + '</div></div></section>';
   const cards = '<section aria-labelledby="ch"><div class="sech"><h2 id="ch"><a href="#classes">강의실</a></h2><a class="more" href="#classes">전체 보기 ›</a></div>' + classCards() + '</section>';
   const items = noticeItems();
   const board = '<div class="bd2"><section aria-labelledby="nh"><div class="sech"><h2 id="nh">공지사항</h2><a class="more" href="#notice">전체 보기 ›</a></div><div class="ntab">' +
     items.slice(0, 5).map((n, i) => '<a class="nr" href="#notice-' + (i + 1) + '"><span>' + (n.pin ? '<i class="pin">필독</i>' : '') + esc(n.text) + '</span><span class="nd">' + esc(n.date || '') + '</span></a>').join('') + '</div></section>' +
-    ((SITE.howto || []).length ? '<section aria-labelledby="hh"><div class="sech"><h2 id="hh">이용 방법</h2></div><ol class="how2">' + SITE.howto.map(t => '<li>' + esc(t) + '</li>').join('') + '</ol></section>' : '') + '</div>';
+    '<section aria-labelledby="rh"><div class="sech"><h2 id="rh">최근 올라온 강의</h2></div><div class="ntab rl">' + all.slice(0, 4).map(x => '<a href="#' + x.c.id + '-' + x.l.no + '"><b>' + esc(codeOf(x.c)) + '</b><span>' + esc(lt(x.l)) + '</span><small>' + esc(x.l.duration || '') + '</small></a>').join('') + '</div></section></div>' +
+    ((SITE.howto || []).length ? '<details class="hw3"><summary>이용 방법</summary><ol class="how2">' + SITE.howto.map(t => '<li>' + esc(t) + '</li>').join('') + '</ol></details>' : '');
   shell('', cards + board, top);
   window.scrollTo(0, 0);
 }
@@ -1002,6 +1028,27 @@ function imgUrls(v) {
     return m && /google\.com/.test(u) ? 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1600' : u;
   }).filter(u => /^https?:\/\//.test(u));
 }
+// 공지 영상: 시트 공지 탭의 '영상' 칸(영상2, 영상3…)에 유튜브, 구글 드라이브, mp4 주소를 넣으면 공지 안에서 바로 재생돼요.
+function vidOf(u) {
+  const y = ytId(u); if (y) return { k: 'yt', id: y, tall: /\/shorts\//.test(u), thumb: 'https://i.ytimg.com/vi/' + y + '/hqdefault.jpg', open: u };
+  const m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=)([\w-]{20,})/);
+  if (m) return { k: 'gd', id: m[1], tall: true, src: 'https://drive.usercontent.google.com/download?id=' + m[1] + '&export=download&confirm=t', thumb: 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w800', open: 'https://drive.google.com/file/d/' + m[1] + '/view' };
+  return /\.(mp4|m4v|mov|webm)(\?|$)/i.test(u) ? { k: 'mp4', src: u, thumb: '', open: u } : null;
+}
+const noticeVids = n => String(n.video || '').split(/[\n,]+/).map(x => x.trim()).filter(Boolean).map(vidOf).filter(Boolean);
+const vidFrame = (v, t) => '<iframe class="nvf' + (v.tall ? ' tall' : '') + '" src="' + (v.k === 'yt' ? 'https://www.youtube-nocookie.com/embed/' + v.id + '?rel=0&playsinline=1' : 'https://drive.google.com/file/d/' + v.id + '/preview') + '" title="' + esc(t) + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+function noticeVidHtml(n) {
+  return noticeVids(n).map((v, i) => '<div class="nvid" data-nv="' + i + '">' + (v.k === 'yt' ? vidFrame(v, n.text) : '<video class="nvf" controls playsinline preload="metadata" src="' + esc(v.src) + '"' + (v.thumb ? ' poster="' + esc(v.thumb) + '"' : '') + '></video>') + '<a class="nvo" href="' + esc(v.open) + '" target="_blank" rel="noopener">영상이 안 나오면 새 창에서 보기 ↗</a></div>').join('');
+}
+// 드라이브 영상이 바로 열리지 않으면 드라이브 재생 화면으로 바꿔요
+function bindVids(n) {
+  noticeVids(n).forEach((v, i) => {
+    const box = root.querySelector('[data-nv="' + i + '"]'), el = box && box.querySelector('video'); if (!el || v.k !== 'gd') return;
+    let done = false; const swap = () => { if (done || !document.body.contains(el)) return; done = true; el.outerHTML = vidFrame(v, n.text); };
+    el.addEventListener('error', swap); el.addEventListener('loadedmetadata', () => { done = true; });
+    setTimeout(swap, 9000);
+  });
+}
 function noticeImgs(n) {
   return imgUrls(n.image).map(u => '<img class="nimg" src="' + esc(u) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=\'<p class=&quot;nimgerr&quot;>그림을 불러오지 못했어요. 공유 설정이 ‘링크가 있는 모든 사용자’인지 확인해 주세요.</p>\'">').join('');
 }
@@ -1010,7 +1057,8 @@ function viewNotice(open) {
   if (open && items[open - 1]) { viewNoticeDetail(items, open); return; }
   document.title = '공지사항 · 인준T LMS';
   const list = items.length ? '<div class="nlist">' + items.map((n, i) => {
-    const id = i + 1;
+    const id = i + 1, v = noticeVids(n)[0], im = imgUrls(n.image)[0] || (v && v.thumb);
+    if (im || v) return '<a class="nbig" href="#notice-' + id + '"><span class="im"' + (im ? ' style="background-image:url(&quot;' + esc(im) + '&quot;)"' : '') + '>' + (v ? '<i class="vp">' + IC.play + '</i>' : '') + '</span><span>' + (n.pin ? '<i class="pin">필독</i>' : '') + '<b>' + esc(n.text) + '</b><small>' + esc(n.date || '') + '</small></span><span class="chev"></span></a>';
     return '<a class="nitem nlink" href="#notice-' + id + '"><span class="nno">' + (n.pin ? '<i class="pin">필독</i>' : id) + '</span>' +
       '<span class="nt">' + esc(n.text) + '</span><span class="nd">' + esc(n.date || '') + '</span><span class="chev" aria-hidden="true"></span></a>';
   }).join('') + '</div>' : '<div class="emptymsg">등록된 공지가 없어요.</div>';
@@ -1022,11 +1070,12 @@ function viewNoticeDetail(items, id) {
   document.title = n.text + ' · 공지사항 · 인준T LMS';
   const body = '<article class="ndoc"><div class="ndh">' + (n.pin ? '<i class="pin">필독</i>' : '<span class="nno2">공지 ' + id + '</span>') +
     '<h1>' + esc(n.text) + '</h1>' + (n.date ? '<span class="nd">' + esc(n.date) + '</span>' : '') + '</div>' +
-    (n.detail || imgUrls(n.image).length ? '<div class="ndb">' + (n.detail ? '<p>' + esc(n.detail).replace(/\n/g, '<br>') + '</p>' : '') + noticeImgs(n) + '</div>' : '') +
+    (n.detail || imgUrls(n.image).length || noticeVids(n).length ? '<div class="ndb">' + (n.detail ? '<p>' + esc(n.detail).replace(/\n/g, '<br>') + '</p>' : '') + noticeVidHtml(n) + noticeImgs(n) + '</div>' : '') +
     '<nav class="npn">' + (prev ? '<a href="#notice-' + (id - 1) + '"><small>이전 글</small>' + esc(prev.text) + '</a>' : '<span></span>') +
     (next ? '<a class="nx" href="#notice-' + (id + 1) + '"><small>다음 글</small>' + esc(next.text) + '</a>' : '<span></span>') + '</nav>' +
     '<a class="btn" href="#notice">목록으로</a></article>';
   shell('notice', body, '');
+  bindVids(n);
   window.scrollTo(0, 0);
 }
 let libCat = '', libWho = '';
@@ -1038,10 +1087,9 @@ function viewLibrary() {
   const whoName = w => { const c = CLASSES.find(x => x.id === String(w).toLowerCase()); return c ? codeOf(c) : '전체'; };
   const shown = all;
   const chips = (list, cur, key) => '<div class="lchips" role="group">' + ['', ...list].map(x => '<button class="lchip' + (x === cur ? ' on' : '') + '" data-' + key + '="' + esc(x) + '" aria-pressed="' + (x === cur) + '">' + (x ? esc(x) : '전체') + '</button>').join('') + '</div>';
-  const body = '<div class="sech"><h2>자료 ' + shown.length + '개</h2></div>' +
-    (shown.length ? '<div class="flist">' + shown.map(f => (f.url ? '<a class="fr" href="' + esc(f.url) + '" target="_blank" rel="noopener">' : '<div class="fr off">') +
-      '<span class="fcat">' + esc(f.cat) + '</span><span class="fmain"><b>' + esc(f.title) + '</b><small>' + esc([whoName(f.who) === '전체' ? '전체 반' : whoName(f.who), f.date ? fmtDate(f.date) : '', f.desc].filter(Boolean).join(' · ')) + '</small></span>' +
-      '<span class="fgo">' + (f.url ? '열기 ↗' : '준비 중') + '</span>' + (f.url ? '</a>' : '</div>')).join('') + '</div>' : '<div class="emptymsg">아직 올라온 자료가 없어요.</div>');
+  const G = []; shown.forEach(f => { const m = String(f.title).match(/^(.+?)[_\s]+정답$/), k = m ? m[1] : f.title, isA = k !== f.title; let g = G.find(x => x.k === k && x.f0.who === f.who); if (!g) G.push(g = { k, f0: f, q: [], a: [] }); g[isA ? 'a' : 'q'].push(f); });
+  const bt = (f, t, p) => !f.url ? '<span class="btn off">준비 중</span>' : '<a class="btn' + (p ? ' pri' : '') + '" href="' + esc(f.url) + '" target="_blank" rel="noopener">' + t + '</a>';
+  const body = '<div class="sech"><h2>자료 ' + G.length + '개</h2></div>' + (G.length ? '<div class="flist">' + G.map(g => '<div class="lp"><span class="fmain"><b>' + esc(g.k) + '</b><small>' + esc([g.f0.cat, whoName(g.f0.who) === '전체' ? '전체 반' : whoName(g.f0.who), g.f0.date ? fmtDate(g.f0.date) : '', g.f0.desc].filter(Boolean).join(' · ')) + '</small></span>' + g.q.map(f => bt(f, g.a.length ? '문제지' : '열기', 1)).join('') + g.a.map(f => bt(f, '정답')).join('') + '</div>').join('') + '</div>' : '<div class="emptymsg">아직 올라온 자료가 없어요.</div>');
   shell('library', body, pageHead('자료실', '학습에 필요한 자료를 내려받을 수 있어요.'));
   root.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => { libCat = b.dataset.cat; viewLibrary(); }));
   root.querySelectorAll('[data-who]').forEach(b => b.addEventListener('click', () => { libWho = b.dataset.who; viewLibrary(); }));
@@ -1085,7 +1133,7 @@ function viewClass(c, no) {
   const firstReady = s.R.slice().reverse().find(l => !store.get(c.id, l.no)) || s.R[s.R.length - 1] || L[0];
   const lec = (no != null && L.find(l => l.no === no)) || (curNo && curNo.cid === c.id && L.find(l => l.no === curNo.no)) || firstReady;
   const prevCid = curNo && curNo.cid; curNo = lec ? { cid: c.id, no: lec.no } : null;
-  document.title = (lec ? lec.title + ' · ' : '') + codeOf(c) + ' · 인준T LMS';
+  document.title = (lec ? lt(lec) + ' · ' : '') + codeOf(c) + ' · 인준T LMS';
   const sw = '<div class="csw" role="tablist" aria-label="반 선택">' + CLASSES.map(x => '<a class="cchip' + (x.id === c.id ? ' on' : '') + '" href="#' + encodeURIComponent(x.id) + '"' + (x.id === c.id ? ' aria-current="page"' : '') + '><b>' + esc(codeOf(x)) + '</b>' + esc(nameOf(x)) + (isNew(x) ? '<i class="gnew2"></i>' : '') + '</a>').join('') + '</div>';
   const crumb = sw + '<div class="crumb"><b>' + esc(codeOf(c)) + '</b><span>' + esc(nameOf(c)) + '</span><span>·</span><span>' + esc(c.days) + ' ' + esc(c.time) + '</span></div>';
   const cnotes = (c.notices || []);
@@ -1094,16 +1142,15 @@ function viewClass(c, no) {
     h += '<h1 class="ttl">아직 올라온 강의가 없어요</h1><p class="sub">수업이 끝나면 그날 강의가 이곳에 올라와요.</p>';
   } else {
     const id = ytId(lec.video), dn = store.get(c.id, lec.no);
-    h += '<h1 class="ttl">' + esc(lec.title) + '</h1>' +
-      '<p class="sub">' + [fmtDateLong(lec.date), lec.duration].filter(Boolean).map(esc).join(' · ') + '</p>' +
-      '<div class="player" id="playerBox" tabindex="-1">' + (id ? playerShell() : '<div class="empty"><div><b>영상 준비 중</b>수업이 끝나면 곧 올라와요.</div></div>') + '</div>' +
+    h += '<h1 class="ttl">' + esc(lt(lec)) + '</h1>' +
+      '<p class="sub">' + [lt(lec) === lec.title ? fmtDateLong(lec.date) : '', lec.duration].filter(Boolean).map(esc).join(' · ') + '</p>' +
+      '<div class="cw"><div class="cm"><div class="player" id="playerBox" tabindex="-1">' + (id ? playerShell() : '<div class="empty"><div><b>영상 준비 중</b>수업이 끝나면 곧 올라와요.</div></div>') + '</div>' +
       '<div class="acts">' + (id ? '<button class="btn ' + (dn ? 'ok' : 'pri') + '" id="doneBtn" aria-pressed="' + dn + '">' + (dn ? '✓ 복습 완료' : '다 들었어요') + '</button>' : '') +
-      prevNext(L, lec) + '<span class="sp"></span><span class="copied" id="copied"></span><button class="btn" id="shareBtn">링크 복사</button></div>';
+      prevNext(L, lec) + '<span class="sp"></span><span class="copied" id="copied"></span><button class="btn" id="shareBtn">링크 복사</button></div>' + (cnotes.length ? '<div class="box note" style="margin-top:16px">' + cnotes.map(n => '<p><b>' + esc(n.label) + '</b>' + esc(n.text) + '</p>').join('') + '</div>' : '') + '</div>';
   }
-  if (cnotes.length) h += '<div class="box note" style="margin-top:16px">' + cnotes.map(n => '<p><b>' + esc(n.label) + '</b>' + esc(n.text) + '</p>').join('') + '</div>';
-  if (L.length) h += '<div class="h2" id="roadmap"><h2>강의 목록</h2><span class="meta">복습 ' + s.done.length + '/' + s.R.length + '</span></div>' +
+  if (L.length) h += '<div class="cs"><div class="h2" id="roadmap"><h2>강의 목록</h2><span class="meta">복습 ' + s.done.length + '/' + s.R.length + '</span></div>' +
     (L.length > 6 ? '<input class="search" id="search" type="search" placeholder="제목 검색" value="' + esc(qFilter) + '" autocomplete="off" style="margin-bottom:6px">' : '') +
-    '<div id="lectureList">' + listHtml(c, lec) + '</div>';
+    '<div id="lectureList">' + listHtml(c, lec) + '</div></div></div>';
   shell(c.id, h);
   bindClass(c, lec);
   if (prevCid !== c.id || no == null) window.scrollTo(0, 0);
@@ -1145,24 +1192,27 @@ function loadYT() {
 }
 const fmtT = x => { x = Math.max(0, Math.floor(x || 0)); const h = Math.floor(x / 3600), m = Math.floor(x % 3600 / 60), s2 = String(x % 60).padStart(2, '0'); return h ? h + ':' + String(m).padStart(2, '0') + ':' + s2 : m + ':' + s2; };
 function destroyPlayer() { clearInterval(ytTimer); ytTimer = null; try { if (YTP && YTP.destroy) YTP.destroy(); } catch (e) {} YTP = null; ytStarted = false; }
-function mountPlayer(id) {
+function mountPlayer(id, cid, no) {
   destroyPlayer();
   const box = $('#playerBox'); if (!box || !$('#ytp')) return;
   const pov = $('#pov'), pctl = $('#pctl'), pend = $('#pend'), seek = $('#pseek'), ptime = $('#ptime'), pplay = $('#pplay');
-  let dragging = false;
+  let dragging = false, kept = 0;
+  const from = spot.get(cid, no), start = from ? from.t : 0;
+  const keep = () => { if (!ytStarted || !YTP || !YTP.getDuration || !document.body.contains(box)) return; const d = YTP.getDuration() || 0, t = YTP.getCurrentTime() || 0; if (d && t > 10) spot.set(cid, no, t, d); kept = Date.now(); };
   const showCtl = () => { box.classList.add('ui'); clearTimeout(hideT); hideT = setTimeout(() => { if (YTP && YTP.getPlayerState && YTP.getPlayerState() === 1) box.classList.remove('ui'); }, 2600); };
-  const tick = () => { if (!YTP || !YTP.getDuration) return; const d = YTP.getDuration() || 0, t = YTP.getCurrentTime() || 0; if (!dragging && d) seek.value = Math.round(t / d * 1000); ptime.textContent = fmtT(t) + ' / ' + fmtT(d); };
+  const tick = () => { if (!YTP || !YTP.getDuration) return; const d = YTP.getDuration() || 0, t = YTP.getCurrentTime() || 0; if (!dragging && d) seek.value = Math.round(t / d * 1000); ptime.textContent = fmtT(t) + ' / ' + fmtT(d); if (Date.now() - kept > 4000) keep(); };
   const setPlaying = on => { pplay.innerHTML = on ? IC.pause : IC.play; pplay.setAttribute('aria-label', on ? '일시정지' : '재생'); box.classList.toggle('paused', !on); pov.hidden = on; };
   let gotApi = false;
   const fallback = setTimeout(() => {
     if (gotApi || !document.body.contains(box)) return;
     box.classList.add('basic');
-    $('#ytp').outerHTML = '<iframe id="ytp" src="https://www.youtube-nocookie.com/embed/' + id + '?rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&fs=0&cc_load_policy=0&vq=hd720" title="강의 영상" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+    $('#ytp').outerHTML = '<iframe id="ytp" src="https://www.youtube-nocookie.com/embed/' + id + '?rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&fs=0&cc_load_policy=0&vq=hd720' + (start ? '&start=' + start : '') + '" title="강의 영상" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
   }, 5000);
   loadYT().then(() => {
     gotApi = true; clearTimeout(fallback);
     if (!document.body.contains(box) || box.classList.contains('basic')) return;
     const pv = { controls: 0, cc_load_policy: 0, cc_lang_pref: 'none', vq: 'hd720', rel: 0, modestbranding: 1, playsinline: 1, iv_load_policy: 3, disablekb: 1, fs: 0, enablejsapi: 1 };
+    if (start) pv.start = start;   // 지난번에 보던 곳부터
     if (location.origin && location.origin !== 'null') pv.origin = location.origin;
     YTP = new YT.Player('ytp', {
       host: 'https://www.youtube-nocookie.com', videoId: id, playerVars: pv,
@@ -1180,8 +1230,8 @@ function mountPlayer(id) {
             clearInterval(ytTimer); ytTimer = setInterval(tick, 250);
             try { YTP.setPlaybackRate(ytSpeed); } catch (er) {}
             noCaptions(); setTimeout(noCaptions, 800); hd();
-          } else if (st === 2) { if (ytStarted) { setPlaying(false); box.classList.add('ui'); tick(); } }
-          else if (st === 0) { setPlaying(false); clearInterval(ytTimer); pov.hidden = true; pend.hidden = false; box.classList.add('ui'); }
+          } else if (st === 2) { if (ytStarted) { setPlaying(false); box.classList.add('ui'); tick(); keep(); } }
+          else if (st === 0) { spot.del(cid, no); setPlaying(false); clearInterval(ytTimer); pov.hidden = true; pend.hidden = false; box.classList.add('ui'); }
         }
       }
     });
@@ -1252,14 +1302,16 @@ function prevNext(L, lec) {
 function listHtml(c, lec) {
   const q = qFilter.trim().toLowerCase();
   const all = sorted(c).slice().reverse();
-  const L = all.filter(l => !q || (l.unit + ' ' + l.title + ' ' + l.no + '차').toLowerCase().includes(q));
+  const L = all.filter(l => !q || (l.unit + ' ' + l.title + ' ' + lt(l) + ' ' + l.no + '차').toLowerCase().includes(q));
   if (!L.length) return '<div class="emptymsg">‘' + esc(qFilter) + '’에 맞는 강의가 없어요.</div>';
   let last = null, h = '<div class="lecs">';
   L.forEach(l => {
+    const mo = l.date ? new Date(l.date + 'T00:00').getMonth() + 1 + '월' : '';
+    if (mo !== last) { const G = L.filter(x => x.date && new Date(x.date + 'T00:00').getMonth() + 1 + '월' === mo); h += '<div class="lmon">' + mo + '<span>' + G.length + '강</span></div>'; last = mo; }
     const r = ready(l), d = r && store.get(c.id, l.no), cur = lec && lec.no === l.no;
-    h += '<button class="lec' + (cur ? ' cur' : '') + (r ? '' : ' prep') + '" data-no="' + l.no + '"' + (cur ? ' aria-current="true"' : '') + '><span class="n">' + l.no + '차</span>' +
-      '<span><span class="tt">' + esc(l.title) + '</span><span class="dd">' + esc(fmtDate(l.date)) + (l.duration ? ' · ' + esc(l.duration) : '') + '</span></span>' +
-      '<span class="pill ' + (d ? 'done' : r ? 'todo' : 'prep') + '">' + (d ? '복습 완료' : r ? '안 들음' : '준비 중') + '</span></button>';
+    h += '<button class="lec' + (cur ? ' cur' : '') + (d ? ' dn' : '') + (r ? '' : ' prep') + '" data-no="' + l.no + '"' + (cur ? ' aria-current="true"' : '') + '><span class="n">' + (d ? '✓' : l.no) + '</span>' +
+      '<span><span class="tt">' + esc(lt(l)) + '</span>' + (lt(l) === l.title ? '<span class="dd">' + esc(fmtDate(l.date)) + '</span>' : '') + '</span>' +
+      '<span class="tk">' + (cur ? '보는 중' : r ? esc(l.duration || '') : '준비 중') + '</span></button>';
   });
   return h + '</div>';
 }
@@ -1282,7 +1334,7 @@ function bindClass(c, lec) {
     const box = $('#lectureList'); if (box) { box.innerHTML = listHtml(c, lec); bindNo(box, c); }
   };
   if (db) db.addEventListener('click', () => markDone(!store.get(c.id, lec.no)));
-  const vid = ytId(lec.video); if (vid) mountPlayer(vid); else destroyPlayer();
+  const vid = ytId(lec.video); if (vid) mountPlayer(vid, c.id, lec.no); else destroyPlayer();
   const sb = $('#shareBtn'); if (sb) sb.addEventListener('click', () => {
     const url = location.href.split('#')[0] + '#' + c.id + '-' + lec.no, done = () => { const x = $('#copied'); x.textContent = '복사했어요'; setTimeout(() => { const y = $('#copied'); if (y) y.textContent = ''; }, 1800); };
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, () => { $('#copied').textContent = url; }); else $('#copied').textContent = url;
@@ -1317,10 +1369,10 @@ async function dtRun(btn, wait, job) {
   finally { DT.busy = false; if (btn) btn.disabled = false; }
 }
 function dtForget() { DT.code = DT.tcode = ''; DT.list = DT.tinfo = DT.run = DT.show = DT.chk = null; DT.files = {}; DT.rev = {}; clearInterval(DT.timer); try { localStorage.removeItem(DTK); sessionStorage.removeItem(DTT); } catch (e) {} }
-function dtShell(title, sub, html) {
+function dtShell(title, sub, html, wide) {
   DT.urls.forEach(u => URL.revokeObjectURL(u)); DT.urls = [];
   document.title = title + ' · 인준T LMS';
-  shell(isHw() ? 'hw' : 'dt', '<div class="dtw">' + html + '</div>', pageHead(title, sub));
+  shell(isHw() ? 'hw' : 'dt', '<div class="dtw' + (wide ? ' wd' : '') + '">' + html + '</div>', pageHead(title, sub));
   window.scrollTo(0, 0);
 }
 function viewDt() {
@@ -1357,8 +1409,9 @@ function viewDtCode() {
 }
 function viewDtList() {
   const L = DT.list;
-  dtShell('DT 응시', DT.name + ' 학생의 DT예요.', (L.length ? '<div class="flist">' + L.map(d => '<a class="fr" href="#dt-' + esc(d.id) + '"><span class="fcat">' + ['응시 전', '응시 중', '완료'][d.step] + '</span><span class="fmain"><b>' + esc(d.title) + '</b><small>' + esc(fmtDate(d.date)) + ' · ' + d.n + '문항 · ' + d.min + '분</small></span><span class="fgo">' + (d.step === 2 ? d.score + '점' : d.step ? '이어서 풀기' : '시험지 풀기') + '</span></a>').join('') + '</div>' : '<div class="emptymsg">지금 응시할 DT가 없어요.</div>') +
-    '<p class="dtmsg" id="dtMsg" role="status"></p><div class="dtrow"><button class="btn" id="dtRe">새로고침</button><button class="btn" id="dtOut">다른 코드 넣기</button></div>');
+  dtShell('DT 응시', DT.name + ' 학생의 DT예요.', (L.length ? (L.some(d => d.step < 2) ? '<div class="tod">' + L.filter(d => d.step < 2).map(d => '<a class="todo" href="#dt-' + esc(d.id) + '"><span><b>' + esc(d.title) + '</b><small>' + esc(fmtDate(d.date)) + ' · ' + d.n + '문항 · ' + d.min + '분</small></span><u>' + (d.step ? '이어서 풀기' : '시험지 풀기') + '</u></a>').join('') + '</div>' : '') +
+    (L.some(d => d.step === 2) ? '<div class="sech"><h2>지난 DT</h2><span>' + L.filter(d => d.step === 2).length + '회</span></div><div class="flist dg">' + L.filter(d => d.step === 2).map(d => '<a class="fr" href="#dt-' + esc(d.id) + '"><span class="fmain"><b>' + esc(d.title) + '</b><small>' + esc(fmtDate(d.date)) + ' · ' + d.n + '문항</small></span><span class="cbar"><i style="width:' + d.score + '%"></i></span><span class="fgo">' + d.score + '<small>점</small></span></a>').join('') + '</div>' : '') : '<div class="emptymsg">지금 응시할 DT가 없어요.</div>') +
+    '<p class="dtmsg" id="dtMsg" role="status"></p><div class="dtrow"><button class="btn" id="dtRe">새로고침</button><button class="btn" id="dtOut">다른 코드 넣기</button></div>', true);
   $('#dtRe').addEventListener('click', () => { DT.list = null; viewDt(); });
   $('#dtOut').addEventListener('click', () => { dtForget(); viewDt(); });
 }
@@ -1575,8 +1628,8 @@ async function dtRead(f) {
 const hwTitle = h => fmtDate(h.date) + ' 과제';
 const hwItems = h => '<ul class="hwi">' + h.items.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>';
 function viewHwList() {
-  dtShell('과제', DT.name + ' 학생의 과제예요.', (DT.hw.length ? '<div class="flist">' + DT.hw.map(h => '<a class="fr" href="#hw-' + esc(encodeURIComponent(h.id)) + '"><span class="fcat">' + (h.sent ? '제출 완료' : '제출 전') + '</span><span class="fmain"><b>' + esc(hwTitle(h)) + '</b><small>' + esc(h.items.join(' · ')) + '</small></span><span class="fgo">' + (h.sent ? (h.keys ? '답안지 보기' : '열기') : '제출하기') + '</span></a>').join('') + '</div>' : '<div class="emptymsg">등록된 과제가 없어요.</div>') +
-    '<p class="dtmsg" id="dtMsg" role="status"></p><div class="dtrow"><button class="btn" id="dtRe">새로고침</button><button class="btn" id="dtOut">다른 코드 넣기</button></div>');
+  dtShell('과제', DT.name + ' 학생의 과제예요.', (DT.hw.length ? (DT.hw.every(h => h.sent) ? '' : '<div class="tod">') + DT.hw.filter(h => !h.sent).map(h => '<a class="todo" href="#hw-' + esc(encodeURIComponent(h.id)) + '"><span><b>' + esc(hwTitle(h)) + '</b><small>' + esc(h.items.join(' · ')) + '</small></span><u>제출하기</u></a>').join('') + (DT.hw.every(h => h.sent) ? '' : '</div>') + (DT.hw.some(h => h.sent) ? '<div class="sech"><h2>제출한 과제</h2><span>' + DT.hw.filter(h => h.sent).length + '개</span></div><div class="flist hg">' + DT.hw.filter(h => h.sent).map(h => '<a class="fr" href="#hw-' + esc(encodeURIComponent(h.id)) + '"><span class="fmain"><b>' + esc(hwTitle(h)) + '</b><small>' + esc(h.items.join(' · ')) + '</small></span><span class="btn">' + (h.keys ? '답안지 보기' : '열기') + '</span></a>').join('') + '</div>' : '') : '<div class="emptymsg">등록된 과제가 없어요.</div>') +
+    '<p class="dtmsg" id="dtMsg" role="status"></p><div class="dtrow"><button class="btn" id="dtRe">새로고침</button><button class="btn" id="dtOut">다른 코드 넣기</button></div>', true);
   $('#dtRe').addEventListener('click', () => { DT.list = null; viewDt(); });
   $('#dtOut').addEventListener('click', () => { dtForget(); viewDt(); });
 }
@@ -1769,9 +1822,10 @@ function applyData(D) {
     SITE.upload = of('업로드').length ? col(of('업로드')[0], '내용') : '';
     SITE.howto = of('활용방법').map(r => col(r, '내용')).filter(Boolean);
     SITE.notices = of('안내').map(r => ({ label: col(r, '표시') || '안내', text: col(r, '내용') })).filter(n => n.text);
+    const vidsOf = r => Object.keys(r).filter(k => /^(영상|동영상)\s*\d*$/.test(k.trim())).sort((a, b) => (parseInt(a.replace(/\D/g, ''), 10) || 1) - (parseInt(b.replace(/\D/g, ''), 10) || 1)).map(k => String(r[k] || '').trim()).filter(Boolean).join('\n');
     const imgsOf = r => Object.keys(r).filter(k => /^(이미지|그림)\s*\d*$/.test(k.trim())).sort((a, b) => (parseInt(a.replace(/\D/g, ''), 10) || 1) - (parseInt(b.replace(/\D/g, ''), 10) || 1)).map(k => String(r[k] || '').trim()).filter(Boolean).join('\n');
-    SITE.pinned = of('필독').map(r => ({ date: col(r, '표시'), text: col(r, '내용'), detail: col(r, '상세'), image: imgsOf(r) })).filter(n => n.text);
-    SITE.board = of('공지').map(r => ({ date: col(r, '표시'), text: col(r, '내용'), detail: col(r, '상세'), image: imgsOf(r) })).filter(n => n.text);
+    SITE.pinned = of('필독').map(r => ({ date: col(r, '표시'), text: col(r, '내용'), detail: col(r, '상세'), image: imgsOf(r), video: vidsOf(r) })).filter(n => n.text);
+    SITE.board = of('공지').map(r => ({ date: col(r, '표시'), text: col(r, '내용'), detail: col(r, '상세'), image: imgsOf(r), video: vidsOf(r) })).filter(n => n.text);
     of('배너').forEach(r => { const k = { '제목': 'title', '설명': 'desc', '태그': 'tag' }[col(r, '표시')]; if (k && col(r, '내용')) SITE.banner[k] = col(r, '내용'); });
     of('반공지').forEach(r => { const c = CLASSES.find(x => x.id === col(r, '대상').toLowerCase()); if (c && col(r, '내용')) c.notices.push({ label: col(r, '표시'), text: col(r, '내용') }); });
   }
