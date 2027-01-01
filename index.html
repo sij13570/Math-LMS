@@ -734,7 +734,7 @@ body.mopen{overflow:hidden}
 .xcg b{justify-self:start;font-size:min(17vw,calc((100vh - 190px)/var(--n)*.86),210px);line-height:1;letter-spacing:-.06em;white-space:nowrap;-webkit-text-stroke:1.5px transparent;transition:transform .5s cubic-bezier(.2,.8,.2,1),-webkit-text-fill-color .2s,-webkit-text-stroke-color .2s}
 .xci{text-align:right;transition:transform .5s cubic-bezier(.2,.8,.2,1)}.xcg em{display:block;font-style:normal;font-size:20px;font-weight:600;line-height:1.45;word-break:keep-all}.xcg small{display:block;font-size:17px;line-height:1.5;margin-top:4px}
 .xcg .arw{position:absolute;right:0;top:50%;width:104px;height:42px;margin-top:-21px;opacity:0;transform:translateX(-50px);transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .25s}.xcg .arw path{stroke-width:1.8}
-@media(hover:hover){.xcg.has a:not(.on) b{-webkit-text-fill-color:transparent;-webkit-text-stroke-color:#fff}.xcg a.on b{transform:translateX(34px)}.xcg a.on .arw{opacity:1;transform:none}.xcg a.on .xci{transform:translateX(-140px)}}
+@media(hover:hover){.xcg a.on .arw{opacity:1;transform:none}}
 .xcg.go a{border-color:transparent;transition:border-color .2s}.xcg.go a:not(.on)>*,.xcg.go .xci,.xcg.go .arw,.xcls.go h1{opacity:0!important;transition:opacity .22s}
 @keyframes xin{from{opacity:0;transform:translateY(34px)}}@keyframes xup2{from{opacity:0;transform:translateY(26px)}}
 .v-class.fly .rhd b{transform-origin:0 0;display:inline-block}.v-class.fly .rhd p,.v-class.fly .box.note,.v-class.fly .cs>.h2,.v-class.fly .cs>.search{animation:xup2 .6s .25s ease both}.v-class.fly .lec{animation:xup2 .6s calc(.3s + min(var(--k),10)*.045s) cubic-bezier(.2,.8,.2,1) both}
@@ -772,6 +772,22 @@ body.mopen:not(.v-cls) .site{padding-top:88px}.xmenu{animation:mfd .45s ease bot
 svg.lg{display:block;height:42px;width:auto;flex:none;overflow:visible}.splash svg.lg{width:clamp(250px,36vw,540px);height:auto}
 @media(max-width:860px){svg.lg{height:36px}}
 .lg .cp{transform-origin:54px -6px}
+
+/* 강의실 선택: 큰 글씨 바로 옆에 반 이름 한 줄 */
+.xcg{--cf:min(17vw,calc((100vh - 190px)/var(--n)*.86),210px)}
+.xcg a{grid-template-columns:calc(var(--cf)*1.36) minmax(0,1fr) auto;gap:0 clamp(16px,2.2vw,36px)}.xcg b{font-size:var(--cf)}
+.xcg em{font-size:var(--ns,clamp(24px,2.9vw,46px));font-weight:700;letter-spacing:-.03em;line-height:1.3;white-space:nowrap;min-width:0;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.xcg small{margin:0;white-space:nowrap;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+/* 마우스를 올린 강의실만 커지며 또렷해지고 나머지는 뒤로 물러나요 */
+.xcg b{transform-origin:0 50%;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .3s}.xcg em{transform-origin:0 50%}.xcg em,.xcg small{transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.xcg a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:5px;background:#fff;z-index:2;transform:scaleX(0);transform-origin:0 50%;transition:transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+@media(hover:hover){.xcg.has a:not(.on)>:not(.arw){opacity:.26}.xcg a.on b{transform:scale(1.1)}.xcg a.on em{transform:translateX(calc(var(--cf)*.15)) scale(1.06)}.xcg a.on small{transform:translateX(-140px)}.xcg a.on::after{transform:none}}
+@media(hover:none){.xcg a:active::after{transform:none}}
+.xcg.go a::after{opacity:0;transition:opacity .2s}
+@media(max-width:860px){.xcg{--cf:min(18vw,calc((100vh - 190px)/var(--n)*.78),150px)}.xcg a{grid-template-rows:auto auto;grid-template-columns:calc(var(--cf)*1.46) minmax(0,1fr);align-content:center;gap:2px 16px}.xcg b{grid-row:1/3}.xcg em{font-size:var(--ns,min(4.6vw,34px));align-self:end}.xcg small{grid-column:2;align-self:start}}
+@media(max-width:600px){.xcg b{font-size:var(--cf)}.xcg a{column-gap:10px}}
+.xcg em{justify-self:start;max-width:100%}
+@media(max-width:860px){.xcg .arw{display:none}.xcg a.on b{transform:scale(1.05)}.xcg a.on em,.xcg a.on small{transform:none}}
 </style>
 </head>
 <body>
@@ -1206,7 +1222,14 @@ function lt(l) { const m = String(l.title).match(/^\d{4} \d{2} \d{2} [A-Za-z]\d 
 let fly = null;
 function viewHome() {
   document.title = '송인준 MATH LAB';
-  stage('cls', '<div class="xcls"><h1>강의실</h1><div class="xcg" style="--n:' + Math.max(1, CLASSES.length) + '">' + CLASSES.map((c, i) => '<a href="#' + encodeURIComponent(c.id) + '" style="--i:' + i + '"><b>' + esc(codeOf(c)) + '</b><span class="xci"><em>' + nwrap(nameOf(c)) + '</em><small>' + esc(c.days) + ' ' + esc(c.time) + '</small></span>' + ARW + '</a>').join('') + '</div></div>');
+  stage('cls', '<div class="xcls"><h1>강의실</h1><div class="xcg" style="--n:' + Math.max(1, CLASSES.length) + '">' + CLASSES.map((c, i) => '<a href="#' + encodeURIComponent(c.id) + '" style="--i:' + i + '"><b>' + esc(codeOf(c)) + '</b><em>' + esc(nameOf(c)) + '</em><small>' + esc(c.days) + ' ' + esc(c.time) + '</small>' + ARW + '</a>').join('') + '</div></div>');
+  // 반 이름은 언제나 한 줄: 가장 긴 이름이 들어갈 때까지 네 이름을 똑같이 줄여요
+  const fit = () => {
+    const box = $('.xcg'); if (!box) { window.removeEventListener('resize', fit); return; }
+    box.style.removeProperty('--ns'); const E = [...box.querySelectorAll('em')], now = E.length ? parseFloat(getComputedStyle(E[0]).fontSize) : 0;
+    const k = Math.min(1, ...E.map(e => e.clientWidth / Math.max(1, e.scrollWidth))); if (k < 1) box.style.setProperty('--ns', Math.max(12, Math.floor(now * k * 10 - 1) / 10) + 'px');
+  };
+  fit(); window.addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
   const g = $('.xcg'), A = [...g.children], on = a => { if (g.classList.contains('go')) return; A.forEach(x => x.classList.toggle('on', x === a)); g.classList.toggle('has', !!a); };
   g.addEventListener('pointerleave', () => on(null));
   A.forEach(a => {
@@ -1357,8 +1380,8 @@ function viewClass(c, no) {
   if (!lec) {
     h += '<div class="ct"><div>' + ek + '<h1 class="ttl">아직 올라온 강의가 없어요</h1><p>수업이 끝나면 그날 강의가 이곳에 올라와요.</p></div></div>';
   } else {
-    const id = ytId(lec.video), dn = store.get(c.id, lec.no), pos = spot.get(c.id, lec.no), dm = String(lec.date || '').match(/^\d{4}-(\d\d)-(\d\d)$/);
-    const po = '<div class="po" aria-hidden="true">' + art(artOf(c), 'data-fit=".78"') + (dm ? '<b>' + +dm[1] + '.' + dm[2] + '</b>' : '') + '<i>' + IC.play + '</i></div>';
+    const id = ytId(lec.video), dn = store.get(c.id, lec.no), pos = spot.get(c.id, lec.no);
+    const po = '<div class="po" aria-hidden="true"><i>' + IC.play + '</i></div>';
     top = '<div class="cin"><div class="player" id="playerBox" tabindex="-1">' + (id ? playerShell() + po : '<div class="empty"><div><b>영상 준비 중</b>수업이 끝나면 곧 올라와요.</div></div>') + '</div></div>';
     h += '<div class="ct"><div>' + ek + '<h1 class="ttl">' + esc(lt(lec)) + '</h1>' +
       '<p class="sub">' + [lt(lec) === lec.title ? fmtDateLong(lec.date) : '', lec.duration, pos ? fmtT(pos.t) + '부터 이어서 재생돼요' : ''].filter(Boolean).map(esc).join(', ') + '</p></div>' +
@@ -1604,11 +1627,27 @@ function viewDt() {
   if (DT.run && DT.run.id !== d.id && DT.run.again) DT.run = null;
   if (DT.run && DT.run.id === d.id) viewDtRun(); else if (d.step === 2) viewDtResult(d); else viewDtTake(d);
 }
+/* 한글 상태로 친 글자를 같은 자판의 영어 대문자로 바꿔요 (ㅁ → A, 가 → RK) */
+const toEng = (() => {
+  const C = ['R','RR','S','E','EE','F','A','Q','QQ','T','TT','D','W','WW','C','Z','X','V','G'],
+    V = ['K','O','I','O','J','P','U','P','H','HK','HO','HL','Y','N','NJ','NP','NL','B','M','ML','L'],
+    F = ['','R','RR','RT','S','SW','SG','E','F','FR','FA','FQ','FT','FX','FV','FG','A','Q','QT','T','TT','D','W','C','Z','X','V','G'],
+    J = ['R','RR','RT','S','SW','SG','E','EE','F','FR','FA','FQ','FT','FX','FV','FG','A','Q','QQ','QT','T','TT','D','W','WW','C','Z','X','V','G'];
+  return s => String(s).normalize('NFC').replace(/[\uac00-\ud7a3]/g, h => { const n = h.charCodeAt(0) - 0xac00; return C[Math.floor(n / 588)] + V[Math.floor(n % 588 / 28)] + F[n % 28]; })
+    .replace(/[\u3131-\u3163]/g, h => { const n = h.charCodeAt(0) - 0x3131; return n < 30 ? J[n] : V[n - 30]; });
+})();
+function engOnly(inp) {
+  const u = navigator.userAgent, live = /Chrome\//.test(u) && !/Android|Mobile/.test(u);   // 컴퓨터의 크롬, 엣지, 웨일은 치는 즉시, 나머지는 한 글자가 끝날 때 바꿔요
+  const go = () => { const a = inp.value, b = toEng(a); if (a === b) return; const p = toEng(a.slice(0, inp.selectionStart)).length; inp.value = b; inp.setSelectionRange(p, p); };
+  inp.addEventListener('input', e => { if (!e.isComposing || live) go(); });
+  inp.addEventListener('compositionend', () => setTimeout(go)); inp.addEventListener('blur', go);
+}
 function viewDtCode() {
-  dtShell(isHw() ? '과제 제출' : 'DT 응시', '', '<form class="dtc dtform" id="dtF" autocomplete="off"><label for="dtC" style="margin-top:0">개인 코드</label><input class="search" id="dtC" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40">' +
+  dtShell(isHw() ? '과제 제출' : 'DT 응시', '', '<form class="dtc dtform" id="dtF" autocomplete="off"><label for="dtC" style="margin-top:0">개인 코드</label><input class="search" id="dtC" type="text" lang="en" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40">' +
     '<div class="dtrow" style="margin-top:14px"><button class="btn pri" id="dtGo">들어가기</button></div><p class="dtmsg" id="dtMsg" role="status"></p></form>');
+  engOnly($('#dtC'));
   $('#dtF').addEventListener('submit', e => {
-    e.preventDefault(); const raw = $('#dtC').value.trim(), v = raw.toUpperCase(); if (!v) { $('#dtC').focus(); return; }
+    e.preventDefault(); const raw = toEng($('#dtC').value).trim(), v = raw.toUpperCase(); if (!v) { $('#dtC').focus(); return; }
     dtRun($('#dtGo'), '확인하는 중이에요…', async () => {
       let r;
       try { r = await dtCall('login', { code: v }); }
